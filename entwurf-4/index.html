@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melda: KI-Telefonassistent mit Menschen dahinter</title>
+<meta name="claude:search" content="Website-Entwurf für Melda, einen KI-Telefonassistenten für Mittelstand und Onlinehandel, bei dem Menschen die wichtigen Anrufe übernehmen. Ein Anruf läuft beim Scrollen mit Untertiteln ab, bei der Übergabe an einen Menschen färbt sich die Seite senfgelb. Kreidegrund, Graphit und Senf, große Typografie, Testnummer und Rückrufformular.">
+<meta name="description" content="Melda nimmt Anrufe an, beantwortet Routinefragen aus Ihrem Wissen und verbindet an Menschen, wenn es wichtig wird. Betrieben von EuraTel in Leipzig.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f6f2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Melda meldet sich">
+<meta property="og:description" content="KI für die Routine am Telefon, Menschen für das Wichtige.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231e1e1b'/%3E%3Cpath d='M5 15v-4m3.5 6V7m3.5 9V9m3.5 5v-2M19 13v-2' stroke='%23e6b325' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Melda","description":"KI-Telefonassistent mit Übergabe an Menschen, für Mittelstand und Onlinehandel.","brand":{"@type":"Organization","name":"EuraTel GmbH","address":{"@type":"PostalAddress","addressLocality":"Leipzig","addressCountry":"DE"}}}</script>
+<style>
+:root{
+  --chalk:#f7f6f2; --graphite:#1e1e1b; --curtain:#2b2b27; --muted:#67665f; --line:#dad8cf; --mustard:#e6b325; --mustard-soft:#faedc2;
+  --bg:var(--chalk); --ink:var(--graphite); --sub:var(--muted); --rule:var(--line); --wave:var(--graphite);
+  --m:clamp(20px,4vw,64px); --g:24px; --r:14px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);color:var(--ink);transition:none;scroll-padding-top:80px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.035em;line-height:1}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-feature-settings:"tnum";letter-spacing:0}
+.wrap{padding-inline:var(--m)}
+.label{font:500 13px/1.3 "Geist Mono",monospace;color:var(--sub)}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:8px;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+
+/* buttons: the verb "abheben" */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px;border-radius:999px;font:500 16px/1 Geist,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background-color .35s var(--ease);will-change:transform}
+.btn svg{width:14px;height:14px;transition:transform .35s var(--ease)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 14px 28px -14px rgb(30 30 27/.55)}
+.btn:hover svg{transform:translateX(4px)}
+.btn:active{transform:translateY(0);box-shadow:none;transition-duration:.1s}
+.btn--ink{background:var(--ink);color:var(--bg)}
+.btn--line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn--line:hover{box-shadow:inset 0 0 0 1.5px var(--ink),0 14px 28px -14px rgb(30 30 27/.4)}
+.btn--mustard{background:var(--mustard);color:var(--graphite)}
+.ulink{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;padding-bottom:2px;transition:background-size .4s var(--ease)}
+.ulink:hover{background-size:0 1.5px;background-position:100% 100%}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:32px;height:68px;padding-inline:var(--m);background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid transparent;transition:border-color .3s, transform .45s var(--ease)}
+.nav.is-scrolled{border-color:var(--rule)}
+.nav.is-hidden{transform:translateY(-100%)}
+.brand{display:flex;align-items:center;gap:10px;font:600 20px/1 Geist,sans-serif;letter-spacing:-.03em;text-decoration:none}
+.brand i{display:flex;gap:2px;align-items:center;height:18px}
+.brand{padding:12px 0}
+.brand i b{width:3px;border-radius:2px;background:var(--mustard);transition:transform .45s var(--ease)}
+.brand:hover i b{transform:scaleY(1.45)}
+.brand:hover i b:nth-child(2){transform:scaleY(.55)}
+.brand:hover i b:nth-child(4){transform:scaleY(2)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 auto;padding:0}
+.nav ul a{font-size:15px;text-decoration:none;position:relative;padding:12px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav ul a:hover::after,.nav ul a[aria-current="true"]::after{transform:scaleX(1);transform-origin:left}
+.nav .tel{font:500 14px "Geist Mono",monospace;text-decoration:none;padding:13px 0;display:inline-block;transition:transform .35s var(--ease)}
+.nav .tel:hover,.hero__num:hover,.test__num a:hover{transform:translateY(-3px)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+.menu{display:none}
+
+/* hero */
+.hero{min-height:100svh;padding:112px var(--m) 40px;display:grid;grid-template-rows:auto 1fr auto;gap:24px}
+.hero__kick{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero h1{font-size:clamp(56px,11.4vw,200px);letter-spacing:-.06em;line-height:.86;margin-left:-.06em;align-self:end}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .ln>span{display:inline-block}
+.hero h1 em{font-style:normal;color:var(--mustard)}
+.hero__wave{height:clamp(80px,14vh,140px);width:100%;display:block}
+.hero__foot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:end}
+.hero__lead{grid-column:1/span 5;font-size:clamp(18px,1.5vw,21px);line-height:1.45}
+.hero__call{grid-column:7/span 6;display:flex;flex-direction:column;align-items:flex-end;gap:16px;text-align:right}
+.hero__num{font:500 clamp(28px,3.4vw,52px)/1 "Geist Mono",monospace;letter-spacing:-.04em;text-decoration:none;display:inline-block;transition:transform .35s var(--ease)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+
+/* signature: the call */
+.call{position:relative;height:270vh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:96px var(--m) 32px;gap:16px}
+.stage__top{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.stage__top h2{font-size:clamp(22px,2vw,30px);letter-spacing:-.02em}
+.stage__body{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--g);min-height:0}
+.subs{position:relative;overflow:hidden;mask-image:linear-gradient(transparent,#000 22%,#000 82%,transparent)}
+.subs ol{list-style:none;margin:0;padding:0;position:absolute;left:0;right:0;top:46%;will-change:transform}
+.sub{padding:12px 0;font-size:clamp(26px,3.4vw,54px);line-height:1.08;letter-spacing:-.035em;font-weight:500}
+.sub .who{display:block;font:500 13px/1.4 "Geist Mono",monospace;letter-spacing:0;color:var(--sub);margin-bottom:6px}
+.sub.caller{color:var(--sub)}
+.sub.julia .who::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:8px;vertical-align:1px}
+.side{display:flex;flex-direction:column;justify-content:center;gap:20px}
+.status{font:500 clamp(20px,1.6vw,26px)/1.2 Geist,sans-serif;letter-spacing:-.02em}
+.handcard{border:1.5px solid var(--ink);border-radius:var(--r);padding:20px;display:grid;gap:10px;opacity:0;visibility:hidden;transform:translateY(16px)}
+.handcard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:15px}
+.handcard dt{color:var(--sub);font-family:"Geist Mono",monospace;font-size:13px;padding-top:2px}
+.handcard dd{margin:0}
+.stage__foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center}
+.clock{font:500 clamp(28px,3vw,44px)/1 "Geist Mono",monospace;letter-spacing:-.03em}
+.stage__wave{height:56px;width:100%;display:block}
+.progress{font:500 13px "Geist Mono",monospace;color:var(--sub)}
+
+/* sections */
+section.s{padding:clamp(96px,14vh,160px) var(--m)}
+.head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);margin-bottom:clamp(40px,6vw,80px);align-items:end}
+.head h2{grid-column:1/span 7;font-size:clamp(40px,5.6vw,92px);letter-spacing:-.05em;line-height:.95}
+.head p{grid-column:9/span 4;color:var(--sub);font-size:18px}
+
+/* diptych */
+.dip{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.dip article{border-radius:var(--r);padding:clamp(28px,3.4vw,52px);min-height:440px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;transition:transform .5s var(--ease)}
+.dip article:hover{transform:translateY(-6px)}
+.dip .ai{background:var(--graphite);color:var(--chalk)}
+.dip .hu{background:var(--mustard);color:var(--graphite)}
+.dip h3{font-size:clamp(32px,3.4vw,54px);letter-spacing:-.045em}
+.dip ul{list-style:none;margin:0;padding:0;display:grid}
+.dip li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid currentColor;border-color:rgb(127 127 120/.45);font-size:18px}
+.dip li span:last-child{font:400 13px "Geist Mono",monospace;opacity:.8;text-align:right}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g);position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:1.5px;background:var(--rule)}
+.steps .bar{position:absolute;left:0;top:27px;height:1.5px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.steps li{position:relative;display:grid;gap:18px;align-content:start;padding-right:24px}
+.steps .n{width:56px;height:56px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink);display:grid;place-items:center;font:500 18px "Geist Mono",monospace;position:relative}
+.steps h3{font-size:clamp(26px,2.4vw,36px);letter-spacing:-.035em}
+.steps p{color:var(--sub);max-width:40ch}
+
+/* index list */
+.index{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+.index li{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:112px minmax(0,6fr) minmax(0,5fr);gap:var(--g);align-items:baseline;padding:26px 0;transition:transform .45s var(--ease),padding .45s var(--ease)}
+.row .k{font:500 13px "Geist Mono",monospace;color:var(--sub)}
+.row h3{font-size:clamp(26px,3vw,46px);letter-spacing:-.04em;transition:transform .45s var(--ease)}
+.row p{color:var(--sub);font-size:17px}
+.row .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.row .tags span{font:500 13px "Geist Mono",monospace;padding:5px 10px;border-radius:999px;border:1px solid var(--rule);color:var(--ink)}
+.index li:hover .row h3{transform:translateX(14px)}
+.index li:hover .row{transform:translateY(-3px)}
+.index li:hover{background:linear-gradient(var(--mustard-soft),var(--mustard-soft)) 0 0/100% 100% no-repeat}
+.index li{transition:background-color .3s}
+
+/* ops band */
+.ops{background:var(--curtain);color:var(--chalk)}
+.ops .head p{color:#b4b2aa}
+.claims{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--g)}
+.claims div{border-top:1px solid #4a4944;padding:28px 0 40px;display:grid;gap:12px}
+.claims h3{font-size:clamp(26px,2.6vw,40px);letter-spacing:-.04em}
+.claims h3 b{color:var(--mustard);font-weight:500}
+.claims p{color:#c9c7bf;max-width:48ch}
+
+/* samples */
+.samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.sample{border:1.5px solid var(--ink);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:20px;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.sample:hover{transform:translateY(-6px);box-shadow:0 24px 40px -28px rgb(30 30 27/.5)}
+.sample h3{font-size:28px;letter-spacing:-.035em}
+.sample blockquote{margin:0;display:grid;gap:10px;font-size:17px}
+.sample blockquote p span{display:block;font:500 13px "Geist Mono",monospace;color:var(--sub)}
+.sample blockquote p.h{background:var(--mustard-soft);padding:10px 12px;border-radius:10px}
+.play{margin-top:auto;display:flex;align-items:center;gap:14px;font:500 13px "Geist Mono",monospace;color:var(--sub)}
+.play i{width:44px;height:44px;border-radius:50%;border:1.5px dashed var(--muted);display:grid;place-items:center}
+
+/* test number */
+.test{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:start}
+.test__num{grid-column:1/span 7}
+.test__num a{display:block;font:500 clamp(44px,7.4vw,124px)/.95 "Geist Mono",monospace;letter-spacing:-.06em;text-decoration:none;margin:18px 0 24px;transition:transform .35s var(--ease);width:fit-content}
+.test__num p{font-size:19px;max-width:46ch}
+.ph{display:inline-block;margin-top:16px;font:500 13px "Geist Mono",monospace;background:var(--mustard-soft);padding:6px 10px;border-radius:8px}
+form{grid-column:9/span 4;display:grid;gap:18px}
+form h3{font-size:28px;letter-spacing:-.03em}
+.f{display:grid;gap:6px}
+.f label{font-size:14px;font-weight:500}
+.f input{height:52px;border-radius:12px;border:1.5px solid var(--rule);background:#fff;padding:0 14px;font:400 16px Geist,sans-serif;color:var(--graphite);transition:border-color .25s}
+.f input:hover{border-color:var(--muted)}
+.f input:focus-visible{outline:2px solid var(--graphite);outline-offset:1px;border-color:var(--graphite)}
+.f .err{color:#9a2b16;font-size:14px}
+.formnote{font-size:14px;color:var(--sub)}
+#fstatus{font-size:15px;min-height:1.5em}
+
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--g)}
+.faq div{border-top:1px solid var(--rule);padding:24px 0 36px;display:grid;gap:10px}
+.faq h3{font-size:22px;letter-spacing:-.02em;line-height:1.2}
+.faq p{color:var(--sub);max-width:54ch}
+
+/* footer */
+footer{background:var(--graphite);color:var(--chalk);padding:clamp(72px,10vw,120px) var(--m) 32px;display:grid;gap:56px}
+.fcta{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.fcta h2{font-size:clamp(36px,4.4vw,72px);letter-spacing:-.05em;max-width:14ch}
+.word{font-size:clamp(96px,27vw,440px);letter-spacing:-.075em;line-height:.78;font-weight:600;margin-left:-.05em;user-select:none}
+.word span{color:var(--mustard)}
+.legal{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:#b4b2aa;border-top:1px solid #45443f;padding-top:8px}
+.legal nav{display:flex;gap:20px;flex-wrap:wrap}
+.legal a{text-decoration:none;padding:12px 0;display:inline-block}
+.legal a:hover{color:var(--chalk)}
+
+/* hero claim */
+.hero h1 .claim{display:block;font-size:clamp(24px,2.6vw,40px);letter-spacing:-.03em;line-height:1.1;margin:22px 0 0 .1em;max-width:24ch;font-weight:500}
+.hero h1 .claim b{font-weight:500;background:linear-gradient(var(--mustard),var(--mustard)) 0 88%/100% .28em no-repeat}
+
+/* logos */
+.logos{padding:40px 0 44px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;gap:22px}
+.logos p{padding-inline:var(--m)}
+.marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marq__track{display:flex;width:max-content}
+.marq ul{display:flex;align-items:center;gap:64px;list-style:none;margin:0;padding:0 32px}
+.marq img{display:block;filter:grayscale(1) contrast(1.1);mix-blend-mode:multiply;opacity:.78;transition:filter .4s,opacity .4s,transform .4s var(--ease)}
+.marq li:hover img{filter:none;opacity:1;transform:translateY(-3px)}
+.marq ul[aria-hidden]{}
+
+/* call skip + end cta */
+.stage__top .acts{display:flex;align-items:baseline;gap:20px}
+.skiplink{font:500 13px "Geist Mono",monospace;text-decoration:none;padding:12px 0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 9px)/100% 1px no-repeat;transition:background-size .4s var(--ease)}
+.skiplink:hover{background-size:0 1px;background-position:100% calc(100% - 9px)}
+.endcta{display:flex;flex-wrap:wrap;gap:12px;opacity:0;visibility:hidden;transform:translateY(16px)}
+
+/* short form band */
+.band{padding:clamp(64px,9vw,112px) var(--m);background:var(--graphite);color:var(--chalk);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:end}
+.band h2{grid-column:1/span 6;font-size:clamp(34px,4.2vw,64px);letter-spacing:-.045em;line-height:1}
+.band h2 + p{grid-column:1/span 6;color:#c9c7bf;margin-top:16px}
+.band .bl{grid-column:1/span 6}
+.qform{grid-column:8/span 5;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qform .f label{color:var(--chalk)}
+.qform .f input{border-color:#4a4944}
+.qform .btn{grid-column:1/-1;justify-content:center}
+.qform .alt{grid-column:1/-1;font-size:15px;color:#c9c7bf}
+.qform .alt a{color:var(--chalk)}
+.qform #qstatus{grid-column:1/-1;font-size:15px;min-height:1.5em}
+.qform .f .err{color:#ffb4a0}
+
+/* for whom */
+.who-t{border-top:1.5px solid var(--ink)}
+.who-r{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:var(--g);padding:32px 0;border-bottom:1px solid var(--rule);align-items:start}
+.who-r h3{font-size:clamp(30px,3vw,48px);letter-spacing:-.045em}
+.who-r .label{margin-bottom:10px;display:block}
+.who-r ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:18px}
+.who-r li{padding-left:22px;position:relative}
+.who-r li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:1.5px;background:var(--ink)}
+.who-r p{color:var(--sub);font-size:18px}
+
+/* price */
+.price{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:end}
+.price__big{grid-column:1/span 7}
+.price__big .amt{display:block;font:500 clamp(80px,13vw,220px)/.85 Geist,sans-serif;letter-spacing:-.07em;margin:14px 0 18px -.04em}
+.price__big .amt small{font-size:.22em;letter-spacing:-.02em;margin-left:.25em;white-space:nowrap;display:inline-block}
+.price__in{grid-column:9/span 4;display:grid;gap:22px}
+.price__in ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.price__in li{padding:14px 0;border-bottom:1px solid var(--rule);font-size:18px}
+.choice{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice legend{font-size:14px;font-weight:500;margin-bottom:6px}
+.choice label{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border-radius:12px;border:1.5px solid var(--rule);background:#fff;color:var(--graphite);cursor:pointer;font-size:15px;transition:border-color .25s,transform .3s var(--ease)}
+.choice label:hover{transform:translateY(-2px);border-color:var(--muted)}
+.choice input{accent-color:var(--graphite);width:18px;height:18px;margin:0}
+.choice label:has(input:checked){border-color:var(--graphite);box-shadow:inset 0 0 0 1px var(--graphite)}
+.f select{height:52px;border-radius:12px;border:1.5px solid var(--rule);background:#fff;padding:0 12px;font:400 16px Geist,sans-serif;color:var(--graphite)}
+
+/* phone bar */
+.pbar{display:none}
+
+/* ---------- shared UI look (v1 sections, redrawn) ---------- */
+.ui-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 0 rgb(30 30 27/.04),0 18px 40px -26px rgb(30 30 27/.35);color:var(--graphite);font-size:14px;line-height:1.35}
+.ico{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 Geist,sans-serif;padding:6px 9px;border-radius:999px;border:1px solid var(--line);color:#4e4d48;white-space:nowrap;background:#fff}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#b8b6ad}
+.pill.run{background:var(--mustard-soft);border-color:#ecd48a;color:#5a4507}.pill.run::before{background:var(--mustard)}
+.pill.team{background:var(--graphite);border-color:var(--graphite);color:var(--chalk)}.pill.team::before{background:var(--mustard)}
+.pill.new{color:var(--graphite)}.pill.new::before{background:var(--graphite)}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 11px Geist,sans-serif;flex:none;background:#efeee8;color:#4e4d48}
+.av.t1{background:#f6e3e0;color:#7a3a30}.av.t2{background:var(--mustard-soft);color:#5a4507}.av.t3{background:#e3ece4;color:#2f5436}.av.t4{background:#e2e9f1;color:#2c4766}
+.mbot{width:28px;height:28px;border-radius:8px;background:var(--graphite);display:grid;place-items:center;flex:none}
+.mbot i{display:flex;gap:2px;align-items:center;height:12px}.mbot i b{width:2px;border-radius:2px;background:var(--mustard)}
+.lit{position:relative;border-radius:var(--r);overflow:hidden;background:radial-gradient(120% 90% at 20% 0%,#fbfaf6 0%,#efece3 55%,#e5dfcf 100%)}
+.lit::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgb(30 30 27/.09) 1px,transparent 1.2px);background-size:18px 18px;mask-image:radial-gradient(80% 70% at 60% 50%,#000,transparent);pointer-events:none}
+.lit>*{position:relative;z-index:1}
+
+/* ---------- hero UI ---------- */
+.hero__mid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--g);align-items:end}
+.hero__ui{position:relative;height:330px;align-self:center}
+.hset{position:absolute;inset:0}
+.hset .ui-card{position:absolute;padding:14px}
+.hset .lbl{display:flex;justify-content:space-between;align-items:center;font:500 12px "Geist Mono",monospace;color:#67665f;margin-bottom:8px}
+.hset .lbl b{font:600 13px Geist,sans-serif;color:var(--graphite);display:flex;align-items:center;gap:8px}
+.live{width:8px;height:8px;border-radius:50%;background:#2f8f4e;box-shadow:0 0 0 4px rgb(47 143 78/.15)}
+.mini{display:flex;align-items:center;gap:3px;height:28px}.mini i{width:3px;border-radius:2px;background:var(--graphite);height:calc(var(--h)*1px)}
+.bub{display:block;padding:9px 12px;border-radius:12px;margin-top:6px;max-width:92%}
+.bub small{display:block;font:500 11px "Geist Mono",monospace;color:#67665f;margin-bottom:2px}
+.bub.in{background:#f1f0eb}
+.bub.ai{background:var(--graphite);color:var(--chalk);margin-left:auto}.bub.ai small{color:#b4b2aa}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #efeee8;font-size:13px}.kv span{color:#67665f}
+.wish{display:inline-flex;margin-top:8px;font:500 12px Geist,sans-serif;padding:5px 9px;border-radius:999px;background:var(--mustard-soft);color:#5a4507}
+
+/* ---------- protocol window ---------- */
+.appwin{overflow:hidden;padding:0;border-radius:16px}
+.appwin__bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid #efeee8;font-size:13px;color:#67665f}
+.dots{display:flex;gap:6px}.dots i{width:10px;height:10px;border-radius:50%;background:#e2e0d8}
+.appwin__bar b{color:var(--graphite);font-weight:500}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;min-width:150px}
+.search kbd{margin-left:auto;font:500 11px "Geist Mono",monospace;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.appwin__body{display:grid;grid-template-columns:170px minmax(0,1.15fr) minmax(0,1.4fr);height:520px}
+.aside{border-right:1px solid #efeee8;padding:12px 8px;display:flex;flex-direction:column;gap:2px;font-size:13px;background:#fcfbf8}
+.aside span{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px}
+.aside span em{margin-left:auto;font-style:normal;color:#67665f;font-size:12px}
+.aside span.on{background:#f1f0eb;font-weight:500}
+.aside .h{font-size:11px;color:#67665f;padding:14px 10px 4px}
+.calls{list-style:none;margin:0;padding:0;border-right:1px solid #efeee8;overflow:hidden}
+.calls li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:11px 14px;border-bottom:1px solid #f3f2ed}
+.calls li .av{grid-row:span 2}
+.calls li b{font-weight:500;font-size:14px}
+.calls li small{grid-column:2;color:#67665f;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calls li .pill{grid-column:3;grid-row:1/span 2}
+.calls li.sel{background:#faf9f5;box-shadow:inset 3px 0 0 var(--mustard)}
+.convo{display:flex;flex-direction:column;min-height:0}
+.convo__head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #efeee8;font-size:14px}
+.convo__head span{color:#67665f;font-size:12px;display:flex;align-items:center;gap:6px}
+.convo__body{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.day{align-self:center;font-size:12px;color:#67665f}
+.msg{max-width:78%;padding:10px 13px;border-radius:14px;font-size:14px}
+.msg.me{align-self:flex-end;background:#f1f0eb;border-bottom-right-radius:4px}
+.msg.bot{display:flex;gap:10px;align-items:flex-start;padding:0;max-width:86%}
+.msg.bot p{background:transparent;padding-top:4px}
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.srcs span{display:inline-flex;align-items:center;gap:6px;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:3px 7px;color:#4e4d48}
+.typing{display:none;gap:4px;padding:10px 0}.typing i{width:6px;height:6px;border-radius:50%;background:#9c9a92}
+.convo__foot{margin:12px 16px 16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:13px;color:#67665f}
+.convo__foot i{margin-left:auto;width:26px;height:26px;border-radius:7px;background:var(--graphite);display:grid;place-items:center;color:var(--chalk);font-style:normal}
+
+/* ---------- flow diagram ---------- */
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);align-items:center}
+.split__txt{grid-column:1/span 5;display:grid;gap:22px}
+.split__txt .lead{font-size:19px}
+.split__txt dl{margin:0;border-top:1px solid var(--rule)}
+.split__txt dt{font-weight:500;padding-top:16px;display:flex;align-items:center;gap:10px}
+.split__txt dt i{width:10px;height:10px;border-radius:3px;background:var(--graphite)}
+.split__txt dt.hu i{background:var(--mustard)}
+.split__txt dd{margin:6px 0 16px 20px;color:var(--sub);border-bottom:1px solid var(--rule);padding-bottom:16px}
+.flow{grid-column:7/span 6;aspect-ratio:600/420}
+.flow svg{width:100%;height:100%;display:block}
+.flow .v{display:none}
+.flow text{font-family:Geist,sans-serif}
+.pulse{fill:var(--mustard)}
+
+/* ---------- feature cards ---------- */
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px var(--g)}
+.feat{display:grid;gap:18px;align-content:start}
+.feat h3{font-size:clamp(24px,2vw,30px);letter-spacing:-.03em}
+.feat p{color:var(--sub);max-width:46ch;margin-top:-8px}
+.feat .lit{aspect-ratio:16/10;display:grid;place-items:center;padding:28px;transition:transform .5s var(--ease)}
+.feat:hover .lit{transform:translateY(-4px)}
+.stack{width:min(420px,100%);display:grid;gap:10px}
+.stack .ui-card{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.stack .ui-card div{flex:1;min-width:0}
+.stack .ui-card b{display:block;font-weight:500}
+.stack .ui-card small{display:block;color:#67665f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stack .acc{font:500 12px Geist,sans-serif;background:var(--graphite);color:var(--chalk);padding:7px 10px;border-radius:8px}
+.stack .t{font:500 12px "Geist Mono",monospace;color:#67665f}
+.models{width:min(400px,100%);padding:0}
+.models header{display:flex;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #efeee8;font-weight:500}
+.models header span{color:#67665f;font-weight:400;font-size:13px}
+.models li{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid #f3f2ed}
+.models li:last-child{border:0}
+.models ul{list-style:none;margin:0;padding:0}
+.models .mk{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:600 13px "Geist Mono",monospace;background:#f1f0eb}
+.models li div{flex:1}.models li b{display:block;font-weight:500}.models li small{color:#67665f}
+.models .sel{font:500 12px Geist,sans-serif;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.models .sel.on{background:var(--mustard-soft);border-color:#ecd48a;color:#5a4507}
+.checks{width:min(380px,100%);padding:0}
+.checks header{display:flex;justify-content:space-between;padding:12px 14px 10px;font-weight:500}
+.checks header span{color:#67665f;font-weight:400;font-size:13px}
+.checks .bar{height:4px;margin:0 14px 6px;border-radius:4px;background:#efeee8;overflow:hidden}.checks .bar i{display:block;height:100%;width:100%;background:var(--mustard);transform-origin:left;transform:scaleX(.6)}
+.checks ul{list-style:none;margin:0;padding:4px 14px 12px}
+.checks li{display:flex;align-items:center;gap:10px;padding:7px 0}
+.checks li i{width:18px;height:18px;border-radius:50%;border:1.5px solid #cfcdc4;display:grid;place-items:center;flex:none}
+.checks li.ok i{background:var(--graphite);border-color:var(--graphite)}
+.checks li.ok i::after{content:"";width:7px;height:4px;border:1.6px solid var(--chalk);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.checks li.ok span{color:#67665f}
+.hub{width:100%}
+.hub svg{width:100%;height:auto;display:block}
+.more{margin-top:56px}
+.hub-m{display:none}
+
+@media (max-width:1023px){
+  .hero__mid{grid-template-columns:1fr}
+  .hero__ui{display:none}
+  .appwin__body{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  .aside{display:none}
+  .split__txt,.flow{grid-column:1/-1}
+  .feats{grid-template-columns:1fr}
+}
+@media (max-width:639px){
+  .appwin__body{grid-template-columns:1fr;height:auto}
+  .calls{border-right:0}
+  .calls li:nth-child(n+5){display:none}
+  .convo{border-top:1px solid #efeee8;height:430px}
+  .search{display:none}
+  .flow{aspect-ratio:340/560}
+  .flow .h{display:none}.flow .v{display:block}
+  .feat .lit{aspect-ratio:auto;min-height:280px;padding:18px}
+  .hub{display:none}.hub-m{display:grid}
+}
+@media (prefers-reduced-motion:reduce){
+  .hset:not(:first-child){display:none}
+}
+
+/* reveal (JS adds .js) */
+.js [data-rise]{opacity:0;transform:translateY(28px)}
+
+@media (max-width:1023px){
+  .band h2,.band h2 + p,.band .bl,.qform{grid-column:1/-1}
+  .who-r{grid-template-columns:1fr 1fr}.who-r>div:first-child{grid-column:1/-1}
+  .price__big,.price__in{grid-column:1/-1}
+  .nav ul{display:none}
+  .nav .tel{margin-left:auto}
+  .hero__lead{grid-column:1/-1}
+  .hero__call{grid-column:1/-1;align-items:flex-start;text-align:left}
+  .stage__body{grid-template-columns:1fr}
+  .side{justify-content:flex-start;flex-direction:row;align-items:flex-start;gap:16px}
+  .side .status{flex:1}
+  .handcard{flex:1.4}
+  .head h2{grid-column:1/-1}.head p{grid-column:1/-1}
+  .dip{grid-template-columns:1fr}.dip article{min-height:0}
+  .samples{grid-template-columns:1fr}
+  .test__num,form{grid-column:1/-1}
+}
+@media (max-width:639px){
+  body{font-size:16px}
+  .nav{gap:12px;height:60px}
+  .nav .tel{display:none}
+  .nav .btn{margin-left:auto}
+  .hero{padding-top:92px}
+  .hero h1{font-size:clamp(52px,27vw,140px)}
+  .stage{padding:80px var(--m) 20px}
+  .side{flex-direction:column}
+  .stage__body{grid-template-rows:minmax(0,1fr) auto}
+  .stage__top{flex-direction:column;gap:6px}
+  .handcard{padding:14px;gap:6px}
+  .handcard dl{font-size:14px;gap:4px 12px}
+  .handcard dl :is(dt,dd):nth-child(n+5){display:none}
+  .sub{font-size:clamp(24px,7.2vw,34px)}
+  .steps{grid-template-columns:1fr;gap:40px}
+  .steps::before,.steps .bar{display:none}
+  .row{grid-template-columns:1fr;gap:8px;padding:22px 0}
+  .claims,.faq{grid-template-columns:1fr}
+  .stage__foot{grid-template-columns:auto 1fr}
+  .progress{display:none}
+  .stage__top .acts .label{display:none}
+  .qform{grid-template-columns:1fr}
+  .who-r{grid-template-columns:1fr}
+  .marq ul{gap:40px}
+  .marq img{zoom:.8}
+  .pbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--chalk) 94%,transparent);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .45s var(--ease)}
+  .pbar.on{transform:none}
+  .pbar .btn{justify-content:center;min-height:48px;padding:0 12px}
+  footer{padding-bottom:96px}
+}
+@media (prefers-reduced-motion:reduce){
+  .call{height:auto}
+  .stage{position:relative;height:auto;overflow:visible}
+  .subs{mask-image:none;overflow:visible}
+  .subs ol{position:static;transform:none!important}
+  .handcard,.endcta{opacity:1;transform:none;visibility:visible}
+  .marq__track{transform:none!important}
+  .marq ul+ul{display:none}
+  .marq ul{flex-wrap:wrap;justify-content:center;row-gap:28px}
+  .marq__track{width:auto}
+  .js [data-rise]{opacity:1;transform:none}
+  .btn,.btn svg,.row,.row h3,.dip article,.sample{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="s-phone" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3h2l1 3-1.5 1a8 8 0 0 0 3 3l1-1.5 3 1v2a1.5 1.5 0 0 1-1.5 1.5A10.5 10.5 0 0 1 4 4.5 1.5 1.5 0 0 1 5.5 3z"/></symbol><symbol id="s-filecheck" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/><path d="m6 10 1.4 1.4L10 8.8"/></symbol><symbol id="s-mail" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="11" height="8.5" rx="1.5"/><path d="m3 5 5 4 5-4"/></symbol><symbol id="s-users" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.3"/><path d="M2 13c.5-2 2-3 4-3s3.5 1 4 3"/><path d="M10.5 4a2.2 2.2 0 0 1 0 4.2M12 10.3c1 .4 1.7 1.3 2 2.7"/></symbol><symbol id="s-chat" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h10v7H7l-3 2.5V11H3z"/></symbol><symbol id="s-plug" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5v3M10 2.5v3M4.5 5.5h7v2.5a3.5 3.5 0 0 1-7 0z"/><path d="M8 11.5V14"/></symbol><symbol id="s-doc" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3M6 9h4M6 11h3"/></symbol><symbol id="s-search" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></symbol><symbol id="s-inbox" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></symbol><symbol id="s-clock" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></symbol><symbol id="s-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></symbol></defs></svg>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Melda, zum Anfang"><i aria-hidden="true"><b style="height:8px"></b><b style="height:16px"></b><b style="height:11px"></b><b style="height:6px"></b></i>Melda</a>
+  <nav aria-label="Hauptmenü">
+    <ul>
+      <li><a href="#gespraech">Ein Anruf</a></li>
+      <li><a href="#fuer-wen">Für wen</a></li>
+      <li><a href="#funktionen">Funktionen</a></li>
+      <li><a href="#preis">Preis</a></li>
+      <li><a href="#fragen">Fragen</a></li>
+    </ul>
+  </nav>
+  <a class="tel" href="tel:+4934100000000">0341 000 000 00</a>
+  <a class="btn btn--ink" href="#testen" data-mode="termin">Termin vereinbaren</a>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="hero__kick">
+      <p class="label">Ein Angebot der EuraTel GmbH · Leipzig</p>
+      <p class="label">Pakete ab 690 € im Monat</p>
+    </div>
+    <div class="hero__mid"><h1 id="h1"><span class="ln"><span>Melda</span></span><span class="ln"><span>meldet sich<em>.</em></span></span><span class="claim" data-intro>Die Telefon-KI für <b>Mittelstand und Onlinehandel</b>.</span></h1><div class="hero__ui" id="heroUi" aria-hidden="true">
+  <div class="hset">
+    <div class="ui-card" style="left:0;top:0;width:250px"><div class="lbl"><b><span class="live"></span>Anruf läuft</b><span>01:12</span></div><div class="mini"><i style="--h:4"></i><i style="--h:9"></i><i style="--h:14"></i><i style="--h:8"></i><i style="--h:18"></i><i style="--h:11"></i><i style="--h:20"></i><i style="--h:13"></i><i style="--h:7"></i><i style="--h:16"></i><i style="--h:10"></i><i style="--h:5"></i><i style="--h:12"></i><i style="--h:17"></i><i style="--h:8"></i><i style="--h:4"></i><i style="--h:10"></i><i style="--h:15"></i><i style="--h:6"></i><i style="--h:12"></i></div><div class="lbl" style="margin:8px 0 0">Shop-Hotline</div></div>
+    <div class="ui-card" style="right:0;top:118px;width:290px"><span class="bub in"><small>Anruferin</small>Ist meine Bestellung schon unterwegs?</span><span class="bub ai"><small>Melda</small>Ja, sie liegt seit heute Morgen im Paketshop am Markt.</span></div>
+  </div>
+  <div class="hset">
+    <div class="ui-card" style="left:0;top:10px;width:280px"><span class="bub in"><small>Anrufer</small>Die Maschine ist schon wieder kaputt.</span><span class="bub ai"><small>Melda</small>Ich verbinde Sie mit einer Kollegin.</span></div>
+    <div class="ui-card" style="right:0;top:170px;width:290px"><div class="lbl"><b><span class="av t2" style="width:24px;height:24px;font-size:10px">JS</span>Übergabe an Julia</b><span>Service</span></div><div class="kv"><span>Bestellung</span>50817</div><div class="kv"><span>Anliegen</span>Zweiter Defekt</div><span class="wish">Übergabe auf Ihren Wunsch eingeschaltet</span></div>
+  </div>
+  <div class="hset">
+    <div class="ui-card" style="left:0;top:0;width:260px"><div class="lbl"><b>Wissen</b><span>Shop-Hotline</span></div><div class="kv" style="justify-content:flex-start"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3M6 9h4M6 11h3"/></svg>Versand und Rücksendung</div><div class="kv" style="justify-content:flex-start"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3M6 9h4M6 11h3"/></svg>Öffnungszeiten Filialen</div><div class="kv" style="justify-content:flex-start"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3M6 9h4M6 11h3"/></svg>Garantiebedingungen</div></div>
+    <div class="ui-card" style="right:0;top:176px;width:270px"><div class="lbl"><b>Nach dem Anruf</b><span>14:36</span></div><div class="kv"><span>Zusammenfassung</span>per E-Mail</div><div class="kv"><span>Transkript</span>gespeichert</div></div>
+  </div>
+</div></div>
+    <div>
+      <canvas class="hero__wave" id="heroWave" aria-hidden="true"></canvas>
+      <div class="hero__foot">
+        <p class="hero__lead" data-intro>Melda nimmt Ihre Anrufe an und erledigt Routinefragen selbst, aus Ihrem Wissen. Nur wenn Sie es wünschen, gibt sie wichtige Anliegen an Ihr eigenes Team oder an das EuraTel Service Center weiter.</p>
+        <div class="hero__call" data-intro>
+          <a class="hero__num" href="tel:+4934100000000" aria-label="Testnummer anrufen: 0341 000 000 00">0341 000 000 00</a>
+          <div class="btns">
+            <a class="btn btn--ink" href="#testen" data-mode="termin">Termin vereinbaren <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+            <a class="btn btn--line" href="#testen" data-mode="rueckruf">Rückruf anfordern</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="logos" aria-label="Kunden der EuraTel">
+    <p class="label">Unternehmen, für die das EuraTel Service Center telefoniert hat</p>
+    <div class="marq" id="marq"><div class="marq__track" id="marqTrack"><ul><li><img src="logos/l01.png" width="82" height="41" alt="Porsche" loading="lazy" decoding="async"></li><li><img src="logos/l16.png" width="129" height="26" alt="Müller" loading="lazy" decoding="async"></li><li><img src="logos/l20.png" width="76" height="45" alt="Hyundai" loading="lazy" decoding="async"></li><li><img src="logos/l04.png" width="74" height="46" alt="Korian" loading="lazy" decoding="async"></li><li><img src="logos/l18.png" width="67" height="48" alt="OBI" loading="lazy" decoding="async"></li><li><img src="logos/l03.png" width="89" height="38" alt="Hanwha Q CELLS" loading="lazy" decoding="async"></li><li><img src="logos/l24.png" width="118" height="29" alt="SevenOne Media" loading="lazy" decoding="async"></li><li><img src="logos/l06.png" width="47" height="48" alt="LWB Leipziger Wohnungs- und Baugesellschaft" loading="lazy" decoding="async"></li><li><img src="logos/l22.png" width="132" height="24" alt="RTL" loading="lazy" decoding="async"></li><li><img src="logos/l07.png" width="48" height="48" alt="nextbike" loading="lazy" decoding="async"></li><li><img src="logos/l08.png" width="81" height="42" alt="Trolli" loading="lazy" decoding="async"></li><li><img src="logos/l12.png" width="51" height="48" alt="MDR Info" loading="lazy" decoding="async"></li><li><img src="logos/l02.png" width="95" height="36" alt="DIRS21" loading="lazy" decoding="async"></li><li><img src="logos/l15.png" width="87" height="39" alt="Home Shopping Europe" loading="lazy" decoding="async"></li><li><img src="logos/l21.png" width="98" height="35" alt="ARD Text" loading="lazy" decoding="async"></li><li><img src="logos/l17.png" width="115" height="29" alt="Sony BMG" loading="lazy" decoding="async"></li><li><img src="logos/l26.png" width="105" height="32" alt="Tenios" loading="lazy" decoding="async"></li><li><img src="logos/l05.png" width="86" height="39" alt="luca" loading="lazy" decoding="async"></li><li><img src="logos/l14.png" width="48" height="48" alt="Tele 5" loading="lazy" decoding="async"></li><li><img src="logos/l09.png" width="123" height="28" alt="Amamedis" loading="lazy" decoding="async"></li><li><img src="logos/l19.png" width="36" height="48" alt="SNT" loading="lazy" decoding="async"></li><li><img src="logos/l23.png" width="94" height="36" alt="xmedia systems" loading="lazy" decoding="async"></li><li><img src="logos/l10.png" width="109" height="31" alt="AKB Bank" loading="lazy" decoding="async"></li><li><img src="logos/l11.png" width="106" height="32" alt="manCityNet" loading="lazy" decoding="async"></li><li><img src="logos/l13.png" width="132" height="25" alt="Leipziger Rundschau" loading="lazy" decoding="async"></li><li><img src="logos/l25.png" width="131" height="26" alt="Such & Find" loading="lazy" decoding="async"></li></ul><ul aria-hidden="true"><li><img src="logos/l01.png" width="82" height="41" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l16.png" width="129" height="26" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l20.png" width="76" height="45" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l04.png" width="74" height="46" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l18.png" width="67" height="48" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l03.png" width="89" height="38" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l24.png" width="118" height="29" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l06.png" width="47" height="48" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l22.png" width="132" height="24" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l07.png" width="48" height="48" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l08.png" width="81" height="42" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l12.png" width="51" height="48" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l02.png" width="95" height="36" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l15.png" width="87" height="39" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l21.png" width="98" height="35" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l17.png" width="115" height="29" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l26.png" width="105" height="32" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l05.png" width="86" height="39" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l14.png" width="48" height="48" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l09.png" width="123" height="28" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l19.png" width="36" height="48" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l23.png" width="94" height="36" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l10.png" width="109" height="31" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l11.png" width="106" height="32" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l13.png" width="132" height="25" alt="" loading="lazy" decoding="async"></li><li><img src="logos/l25.png" width="131" height="26" alt="" loading="lazy" decoding="async"></li></ul></div></div>
+  </section>
+
+  <section class="call" id="gespraech" aria-labelledby="call-h">
+    <div class="stage" id="stage">
+      <div class="stage__top">
+        <h2 id="call-h">Ein Anruf, Satz für Satz</h2>
+        <div class="acts"><p class="label">Beispiel: Shop-Hotline, Übergabe eingeschaltet</p><a class="skiplink" href="#rueckruf-kurz">Gespräch überspringen</a></div>
+      </div>
+      <div class="stage__body">
+        <div class="subs" id="subs">
+          <ol id="lines">
+            <li class="sub" data-at="0.03"><span class="who">Melda · 00:01</span>Guten Tag, hier ist Melda vom Kundenservice. Was kann ich für Sie tun?</li>
+            <li class="sub caller" data-at="0.12"><span class="who">Anrufer · 00:09</span>Meine Bestellung 50817. Wo ist die?</li>
+            <li class="sub" data-at="0.21"><span class="who">Melda · 00:15</span>Sie liegt seit heute Morgen im Paketshop am Markt. Sie können sie bis Samstag abholen.</li>
+            <li class="sub caller" data-at="0.32"><span class="who">Anrufer · 00:31</span>Und die Kaffeemaschine von letzter Woche ist schon wieder kaputt.</li>
+            <li class="sub" data-at="0.42"><span class="who">Melda · 00:38</span>Das gebe ich an eine Kollegin. Ich verbinde Sie und sage ihr Bescheid.</li>
+            <li class="sub julia" data-at="0.62"><span class="who">Julia, Service · 00:52</span>Herr Kühn, ich habe Ihre Bestellung und den Defekt vor mir. Wir lösen das jetzt.</li>
+            <li class="sub" data-at="0.84"><span class="who">Nach dem Anruf · 02:14</span>Zusammenfassung und Transkript gehen per E-Mail an Ihr Team.</li>
+          </ol>
+        </div>
+        <div class="side">
+          <p class="status" id="status" aria-live="off">Melda spricht</p>
+          <div class="handcard" id="handcard">
+            <p class="label" style="color:inherit">Übergabe an Julia, Service</p>
+            <dl>
+              <dt>Anrufer</dt><dd>Marco Kühn</dd>
+              <dt>Bestellung</dt><dd>50817</dd>
+              <dt>Anliegen</dt><dd>Kaffeemaschine, zweiter Defekt</dd>
+              <dt>Weiterleitung</dt><dd>Gruppe Reklamation, angekündigt</dd>
+            </dl>
+          </div>
+          <div class="endcta" id="endcta">
+            <a class="btn btn--ink" href="tel:+4934100000000">Jetzt selbst anrufen <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+            <a class="btn btn--line" href="#testen" data-mode="termin">Termin vereinbaren</a>
+          </div>
+        </div>
+      </div>
+      <div class="stage__foot">
+        <p class="clock" id="clock" aria-hidden="true">00:00</p>
+        <canvas class="stage__wave" id="stageWave" aria-hidden="true"></canvas>
+        <p class="progress" id="prog" aria-hidden="true">Scrollen spielt das Gespräch ab</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="rueckruf-kurz" aria-labelledby="rk-h">
+    <div class="bl">
+      <h2 id="rk-h">So soll Ihr Telefon auch klingen?</h2>
+      <p>Hinterlassen Sie Namen und Nummer. Wir rufen zurück und zeigen Ihnen Melda mit Ihren eigenen Fragen.</p>
+    </div>
+    <form class="qform" id="qform" novalidate>
+      <div class="f"><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required aria-describedby="eq-name"><p class="err" id="eq-name" hidden>Bitte Ihren Namen eintragen.</p></div>
+      <div class="f"><label for="q-tel">Rufnummer</label><input id="q-tel" name="telefon" type="tel" autocomplete="tel" required aria-describedby="eq-tel"><p class="err" id="eq-tel" hidden>Bitte Ihre Nummer mit Vorwahl eintragen.</p></div>
+      <button class="btn btn--mustard" type="submit">Rückruf anfordern <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+      <p id="qstatus" role="status"></p>
+      <p class="alt">Lieber selbst testen? <a class="ulink" href="tel:+4934100000000">0341 000 000 00</a> anrufen.</p>
+    </form>
+  </section>
+
+  <section class="s" id="protokoll" aria-labelledby="pk-h">
+    <div class="head">
+      <h2 id="pk-h" data-rise>Jeder Anruf im Protokoll</h2>
+      <p data-rise>Links die Anrufe des Tages mit Status, rechts das Gespräch als Transkript. Zu jedem Anruf gehören Aufnahme, Zusammenfassung und das Ergebnis. <a class="ulink" href="#funktionen">Zu den Funktionen</a></p>
+    </div>
+    <div class="ui-card appwin" data-rise role="img" aria-label="Das Anrufprotokoll von Melda: links die Anrufe des Tages mit Status wie erledigt, läuft oder an das Team übergeben, rechts das Transkript eines Anrufs zum Lieferstatus.">
+      <div aria-hidden="true">
+        <div class="appwin__bar"><span class="dots"><i></i><i></i><i></i></span><span>Melda / <b>Anrufe heute</b></span><span class="search"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>Suchen<kbd>/</kbd></span></div>
+        <div class="appwin__body">
+          <div class="aside">
+            <span class="on"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Heute<em>64</em></span>
+            <span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="6" r="2.3"/><path d="M2 13c.5-2 2-3 4-3s3.5 1 4 3"/><path d="M10.5 4a2.2 2.2 0 0 1 0 4.2M12 10.3c1 .4 1.7 1.3 2 2.7"/></svg>An Team<em>7</em></span>
+            <span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Rückrufe<em>3</em></span>
+            <span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Erledigt</span>
+            <span class="h">Assistenten</span>
+            <span># Shop-Hotline</span>
+            <span># Kundendienst</span>
+          </div>
+          <ul class="calls"><li class="sel"><span class="av t1">GW</span><b>Gisela Wendt</b><span class="pill done">Erledigt</span><small>Wo ist meine Bestellung?</small></li><li><span class="av t3">HB</span><b>Holger Brück</b><span class="pill run" id="runPill">Läuft</span><small>Termin Kundendienst verschieben</small></li><li><span class="av t4">SA</span><b>Selin Aydın</b><span class="pill new">Neu</span><small>Rechnung doppelt erhalten</small></li><li><span class="av t2">MK</span><b>Marco Kühn</b><span class="pill team">An Team</span><small>Reklamation Kaffeemaschine</small></li><li><span class="av t1">EL</span><b>Elke Lorenz</b><span class="pill done">Erledigt</span><small>Öffnungszeiten am Feiertag</small></li><li><span class="av t3">TP</span><b>Tobias Pohl</b><span class="pill done">Erledigt</span><small>Rückrufbitte Vertrieb</small></li><li><span class="av t1">RF</span><b>Renate Fuchs</b><span class="pill done">Erledigt</span><small>Ersatzteil bestellen</small></li><li><span class="av t4">DO</span><b>Dennis Ott</b><span class="pill team">An Team</span><small>Lieferadresse ändern</small></li><li><span class="av t2">IV</span><b>Ilse Vogt</b><span class="pill done">Erledigt</span><small>Gutschein einlösen</small></li></ul>
+          <div class="convo">
+            <div class="convo__head"><span class="mbot" aria-hidden="true"><i><b style="height:5px"></b><b style="height:11px"></b><b style="height:7px"></b><b style="height:4px"></b></i></span><b style="font-weight:500">Gisela Wendt · Shop-Hotline</b><span><span class="live" style="width:6px;height:6px"></span>Anruf</span></div>
+            <div class="convo__body" id="convo">
+              <span class="day">Heute, 14:32</span>
+              <div class="msg me">Ich habe letzte Woche bestellt, Nummer 50817. Wo ist das Paket?</div>
+              <div class="msg bot"><span class="mbot" aria-hidden="true"><i><b style="height:5px"></b><b style="height:11px"></b><b style="height:7px"></b><b style="height:4px"></b></i></span><div><span class="typing" id="typing"><i></i><i></i><i></i></span><p id="answer">Es liegt seit heute Morgen im <b>Paketshop am Markt</b>. Sie können es bis Samstag abholen.</p><div class="srcs" id="srcs"><span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3M6 9h4M6 11h3"/></svg>Bestellstatus 50817</span><span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3M6 9h4M6 11h3"/></svg>Versand und Rücksendung</span></div></div></div>
+              <div class="msg me" id="m3">Gut, dann hole ich es morgen. Danke.</div>
+              <div class="msg bot" id="m4"><span class="mbot" aria-hidden="true"><i><b style="height:5px"></b><b style="height:11px"></b><b style="height:7px"></b><b style="height:4px"></b></i></span><p>Gern. Brauchen Sie sonst noch etwas?</p></div>
+            </div>
+            <div class="convo__foot"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="8.5" rx="1.5"/><path d="m3 5 5 4 5-4"/></svg>Zusammenfassung an service@ gesendet<i>↑</i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="fuer-wen" aria-labelledby="fw-h">
+    <div class="head">
+      <h2 id="fw-h" data-rise>Für Telefone, die nie stillstehen</h2>
+      <p data-rise>Melda passt dort, wo viele Anrufe immer wieder dieselben Fragen stellen und Ihr Team trotzdem für die wichtigen Gespräche frei sein soll.</p>
+    </div>
+    <div class="who-t">
+      <div class="who-r" data-rise>
+        <div><span class="label">Onlinehandel</span><h3>Der Shop nach der Aktion</h3></div>
+        <ul><li>Wo ist meine Bestellung?</li><li>Wie schicke ich etwas zurück?</li><li>Kann ich die Adresse noch ändern?</li></ul>
+        <p>Melda beantwortet die Fragen zu Bestellung und Versand. Reklamationen gibt sie auf Wunsch an Ihr Serviceteam weiter.</p>
+      </div>
+      <div class="who-r" data-rise>
+        <div><span class="label">Mittelstand</span><h3>Die Zentrale mit Terminen</h3></div>
+        <ul><li>Ich muss meinen Termin verschieben.</li><li>Wer ist für mein Anliegen zuständig?</li><li>Wann haben Sie geöffnet?</li></ul>
+        <p>Melda verschiebt Termine, nennt Zeiten und Abläufe und verbindet auf Wunsch an die richtige Abteilung.</p>
+      </div>
+      <div class="who-r" data-rise>
+        <div><span class="label">Service und Störungen</span><h3>Die Meldung nach Feierabend</h3></div>
+        <ul><li>Bei mir geht etwas nicht mehr.</li><li>Kann jemand vorbeikommen?</li><li>Ist die Störung schon bekannt?</li></ul>
+        <p>Melda nimmt die Meldung vollständig auf und schickt sie Ihrem Team. Auf Wunsch übernimmt das EuraTel Service Center.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="arbeitsteilung" aria-labelledby="ab-h">
+    <div class="head">
+      <h2 id="ab-h" data-rise>Routine für die KI. Wichtiges für Menschen.</h2>
+    </div>
+    <div class="split">
+      <div class="split__txt" data-rise>
+        <p class="lead">Melda erledigt, was sich jeden Tag wiederholt. Ob ein Mensch übernimmt, entscheiden Sie: Nur auf Ihren Wunsch verbindet Melda an Ihr Team oder an das EuraTel Service Center, mit allem, was sie schon erfahren hat.</p>
+        <dl>
+          <dt><i></i>Melda übernimmt</dt><dd>Lieferstatus, Öffnungszeiten, Rückrufbitten, Termine und Fragen aus Ihren Unterlagen.</dd>
+          <dt class="hu"><i></i>Menschen, wenn Sie es wünschen</dt><dd>Reklamationen, Beratung vor dem Kauf und alles, was nicht in Ihrem Wissen steht.</dd>
+        </dl>
+      </div>
+      <div class="flow lit" id="flow" data-rise role="img" aria-label="Ein Anruf geht an Melda. Melda beantwortet die Frage aus Ihrem Wissen, notiert eine Rückrufbitte oder verbindet nur auf Ihren Wunsch an das Team."><svg class="h" viewBox="0 0 600 420" role="presentation"><path class="fp" d="M178 210 H262" fill="none" stroke="#bdbab0" stroke-width="1.5" /><path class="fp" d="M338 210 H366 V100 H392" fill="none" stroke="#bdbab0" stroke-width="1.5" /><path class="fp" d="M338 210 H366 V210 H392" fill="none" stroke="#bdbab0" stroke-width="1.5" /><path class="fp" d="M338 210 H366 V320 H392" fill="none" stroke="#e6b325" stroke-width="1.5" stroke-dasharray="5 5"/><g><rect x="18" y="182" width="160" height="56" rx="12" fill="#ffffff" stroke="#dad8cf" stroke-width="1"/><use href="#s-phone" x="32" y="201.0" width="18" height="18" color="#1e1e1b"/><text x="60" y="207.0" font-size="14" font-weight="500" fill="#1e1e1b">Anruf</text><text x="60" y="224.0" font-size="12" fill="#67665f">Shop-Hotline</text></g><g><rect x="262" y="172" width="76" height="76" rx="18" fill="#1e1e1b"/><rect x="287" y="196" width="4" height="12" rx="2" fill="#e6b325"/><rect x="295" y="190" width="4" height="24" rx="2" fill="#e6b325"/><rect x="303" y="194" width="4" height="16" rx="2" fill="#e6b325"/><rect x="311" y="199" width="4" height="7" rx="2" fill="#e6b325"/><text x="300" y="234" font-size="13" font-weight="500" fill="#f7f6f2" text-anchor="middle">Melda</text></g><g><rect x="392" y="72" width="196" height="56" rx="12" fill="#ffffff" stroke="#dad8cf" stroke-width="1"/><use href="#s-filecheck" x="406" y="91.0" width="18" height="18" color="#1e1e1b"/><text x="434" y="97.0" font-size="14" font-weight="500" fill="#1e1e1b">Frage beantwortet</text><text x="434" y="114.0" font-size="12" fill="#67665f">aus Ihrem Wissen</text></g><g><rect x="392" y="182" width="196" height="56" rx="12" fill="#ffffff" stroke="#dad8cf" stroke-width="1"/><use href="#s-mail" x="406" y="201.0" width="18" height="18" color="#1e1e1b"/><text x="434" y="207.0" font-size="14" font-weight="500" fill="#1e1e1b">Rückruf notiert</text><text x="434" y="224.0" font-size="12" fill="#67665f">per E-Mail an Sie</text></g><g><rect x="392" y="292" width="196" height="56" rx="12" fill="#ffffff" stroke="#e6b325" stroke-width="1.5"/><use href="#s-users" x="406" y="311.0" width="18" height="18" color="#1e1e1b"/><text x="434" y="317.0" font-size="14" font-weight="500" fill="#1e1e1b">An Team verbunden</text><text x="434" y="334.0" font-size="12" fill="#67665f">nur auf Ihren Wunsch</text></g><g class="pulses"></g></svg><svg class="v" viewBox="0 0 340 560" role="presentation"><path class="fp" d="M170 86 V152" fill="none" stroke="#bdbab0" stroke-width="1.5" /><path class="fp" d="M170 228 V262 H20 V350 H40" fill="none" stroke="#bdbab0" stroke-width="1.5" /><path class="fp" d="M170 228 V262 H20 V430 H40" fill="none" stroke="#bdbab0" stroke-width="1.5" /><path class="fp" d="M170 228 V262 H20 V510 H40" fill="none" stroke="#e6b325" stroke-width="1.5" stroke-dasharray="5 5"/><g><rect x="90" y="30" width="160" height="56" rx="12" fill="#ffffff" stroke="#dad8cf" stroke-width="1"/><use href="#s-phone" x="104" y="49.0" width="18" height="18" color="#1e1e1b"/><text x="132" y="55.0" font-size="14" font-weight="500" fill="#1e1e1b">Anruf</text><text x="132" y="72.0" font-size="12" fill="#67665f">Shop-Hotline</text></g><g><rect x="132" y="152" width="76" height="76" rx="18" fill="#1e1e1b"/><rect x="157" y="176" width="4" height="12" rx="2" fill="#e6b325"/><rect x="165" y="170" width="4" height="24" rx="2" fill="#e6b325"/><rect x="173" y="174" width="4" height="16" rx="2" fill="#e6b325"/><rect x="181" y="179" width="4" height="7" rx="2" fill="#e6b325"/><text x="170" y="214" font-size="13" font-weight="500" fill="#f7f6f2" text-anchor="middle">Melda</text></g><g><rect x="40" y="322" width="280" height="56" rx="12" fill="#ffffff" stroke="#dad8cf" stroke-width="1"/><use href="#s-filecheck" x="54" y="341.0" width="18" height="18" color="#1e1e1b"/><text x="82" y="347.0" font-size="14" font-weight="500" fill="#1e1e1b">Frage beantwortet</text><text x="82" y="364.0" font-size="12" fill="#67665f">aus Ihrem Wissen</text></g><g><rect x="40" y="402" width="280" height="56" rx="12" fill="#ffffff" stroke="#dad8cf" stroke-width="1"/><use href="#s-mail" x="54" y="421.0" width="18" height="18" color="#1e1e1b"/><text x="82" y="427.0" font-size="14" font-weight="500" fill="#1e1e1b">Rückruf notiert</text><text x="82" y="444.0" font-size="12" fill="#67665f">per E-Mail an Sie</text></g><g><rect x="40" y="482" width="280" height="56" rx="12" fill="#ffffff" stroke="#e6b325" stroke-width="1.5"/><use href="#s-users" x="54" y="501.0" width="18" height="18" color="#1e1e1b"/><text x="82" y="507.0" font-size="14" font-weight="500" fill="#1e1e1b">An Team verbunden</text><text x="82" y="524.0" font-size="12" fill="#67665f">nur auf Ihren Wunsch</text></g><g class="pulses"></g></svg></div>
+    </div>
+  </section>
+
+  <section class="s" id="einrichtung" aria-labelledby="ei-h">
+    <div class="head">
+      <h2 id="ei-h" data-rise>In drei Schritten am Telefon</h2>
+      <p data-rise>Wir richten Melda ein und betreiben sie. Sie prüfen, bevor Ihre Kunden etwas hören.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <span class="bar" id="stepbar" aria-hidden="true"></span>
+      <li data-rise><span class="n">1</span><h3>Wissen hinterlegen</h3><p>Sie schicken PDF, Word-Dateien oder Links zu Ihren Webseiten. Daraus entsteht die Wissensbasis, aus der Melda antwortet.</p></li>
+      <li data-rise><span class="n">2</span><h3>Mit der Testnummer prüfen</h3><p>Jeder Entwurf hat eine eigene Testnummer. Sie rufen an, stellen die Fragen Ihrer Kunden und sagen, was anders klingen soll.</p></li>
+      <li data-rise><span class="n">3</span><h3>Version freigeben</h3><p>Erst nach Ihrer Freigabe hören Kunden die neue Version. Jede frühere lässt sich vergleichen und zurückholen.</p></li>
+    </ol>
+  </section>
+
+  <section class="s" id="funktionen" aria-labelledby="fu-h">
+    <div class="head">
+      <h2 id="fu-h" data-rise>Funktionen für den Alltag</h2>
+      <p data-rise>Vor dem Gespräch, währenddessen und danach. Technisch, wo es Ihnen bei der Entscheidung hilft.</p>
+    </div>
+    <div class="feats">
+      <article class="feat" data-rise>
+        <h3>Verbindet wie eine Telefonanlage</h3>
+        <p>Gruppen mit fünf Strategien, mehreren Runden und Wartemusik. Neu: Melda kündigt den Anrufer vorher an.</p>
+        <div class="lit" aria-hidden="true"><div class="stack" id="stack">
+          <div class="ui-card"><span class="mbot" aria-hidden="true"><i><b style="height:5px"></b><b style="height:11px"></b><b style="height:7px"></b><b style="height:4px"></b></i></span><div><b>Melda verbindet an Reklamation</b><small>Marco Kühn, Kaffeemaschine, zweiter Defekt</small></div><span class="acc">Annehmen</span></div>
+          <div class="ui-card"><span class="av t2">JS</span><div><b>Julia hat übernommen</b><small>Nach der Ankündigung durch Melda</small></div><span class="t">1m</span></div>
+          <div class="ui-card" style="opacity:.55"><span class="av t4">RB</span><div><b>Runde 2: an alle frei</b><small>Gruppe Service, Wartemusik läuft</small></div><span class="t">2m</span></div>
+        </div></div>
+      </article>
+      <article class="feat" data-rise>
+        <h3>Schickt das Ergebnis weiter</h3>
+        <p>Nach jedem Anruf eine Zusammenfassung mit den Feldern, die Sie brauchen: per E-Mail, im Chat oder über eine Schnittstelle.</p>
+        <div class="lit" aria-hidden="true"><div class="stack hub-m"><div class="ui-card"><span class="mbot" aria-hidden="true"><i><b style="height:5px"></b><b style="height:11px"></b><b style="height:7px"></b><b style="height:4px"></b></i></span><div><b>Zusammenfassung</b><small>Anruf beendet, 14:36</small></div></div><div class="ui-card"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="8.5" rx="1.5"/><path d="m3 5 5 4 5-4"/></svg><div><b>E-Mail</b><small>an service@</small></div></div><div class="ui-card"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10v7H7l-3 2.5V11H3z"/></svg><div><b>Zulip-Chat</b><small>Kanal Service</small></div></div><div class="ui-card"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2.5v3M10 2.5v3M4.5 5.5h7v2.5a3.5 3.5 0 0 1-7 0z"/><path d="M8 11.5V14"/></svg><div><b>Schnittstelle</b><small>in Ihr System</small></div></div></div><div class="hub" id="hub"><svg viewBox="0 0 520 260" role="presentation"><path class="hp" d="M150 130 H190" stroke="#bdbab0" stroke-width="1.5" fill="none"/><path class="hp" d="M330 130 H350 V50 H372" stroke="#bdbab0" stroke-width="1.5" fill="none"/><path class="hp" d="M330 130 H372" stroke="#bdbab0" stroke-width="1.5" fill="none"/><path class="hp" d="M330 130 H350 V210 H372" stroke="#bdbab0" stroke-width="1.5" fill="none"/><g><rect x="8" y="104" width="142" height="52" rx="12" fill="#ffffff" stroke="#dad8cf" stroke-width="1"/><use href="#s-phone" x="22" y="121.0" width="18" height="18" color="#1e1e1b"/><text x="50" y="127.0" font-size="14" font-weight="500" fill="#1e1e1b">Anruf beendet</text><text x="50" y="144.0" font-size="12" fill="#67665f">14:36</text></g><g><rect x="190" y="100" width="140" height="60" rx="14" fill="#1e1e1b"/><use href="#s-doc" x="202" y="121" width="18" height="18" color="#e6b325"/><text x="228" y="135" font-size="14" font-weight="500" fill="#f7f6f2">Zusammen-</text><text x="228" y="151" font-size="14" font-weight="500" fill="#f7f6f2">fassung</text></g><g><rect x="372" y="24" width="142" height="52" rx="12" fill="#ffffff" stroke="#dad8cf" stroke-width="1"/><use href="#s-mail" x="386" y="41.0" width="18" height="18" color="#1e1e1b"/><text x="414" y="47.0" font-size="14" font-weight="500" fill="#1e1e1b">E-Mail</text><text x="414" y="64.0" font-size="12" fill="#67665f">an service@</text></g><g><rect x="372" y="104" width="142" height="52" rx="12" fill="#ffffff" stroke="#dad8cf" stroke-width="1"/><use href="#s-chat" x="386" y="121.0" width="18" height="18" color="#1e1e1b"/><text x="414" y="127.0" font-size="14" font-weight="500" fill="#1e1e1b">Zulip-Chat</text><text x="414" y="144.0" font-size="12" fill="#67665f">Kanal Service</text></g><g><rect x="372" y="184" width="142" height="52" rx="12" fill="#ffffff" stroke="#dad8cf" stroke-width="1"/><use href="#s-plug" x="386" y="201.0" width="18" height="18" color="#1e1e1b"/><text x="414" y="207.0" font-size="14" font-weight="500" fill="#1e1e1b">Schnittstelle</text><text x="414" y="224.0" font-size="12" fill="#67665f">in Ihr System</text></g><g class="hpulses"></g></svg></div></div>
+      </article>
+      <article class="feat" data-rise>
+        <h3>Wählt die Sprach-KI je Assistent</h3>
+        <p>Gemini Live ist voreingestellt. OpenAI Realtime oder eine Kette mit Mistral lassen sich je Assistent wählen.</p>
+        <div class="lit" aria-hidden="true"><div class="ui-card models"><header>Sprach-KI · Shop-Hotline<span>1 aktiv</span></header><ul>
+          <li><span class="mk">G</span><div><b>Gemini Live</b><small>Voreinstellung, über Vertex AI</small></div><span class="sel on">Aktiv</span></li>
+          <li><span class="mk">O</span><div><b>OpenAI Realtime</b><small>Mit EU-Datenresidenz</small></div><span class="sel">Wählen</span></li>
+          <li><span class="mk">M</span><div><b>Kette mit Mistral</b><small>Hören, denken, sprechen</small></div><span class="sel">Wählen</span></li>
+        </ul></div></div>
+      </article>
+      <article class="feat" data-rise>
+        <h3>Prüft vor dem Gespräch die Regeln</h3>
+        <p>Geschäftszeiten, Ansagen, Tasteneingabe und Kontingente laufen, bevor Melda das erste Wort sagt.</p>
+        <div class="lit" aria-hidden="true"><div class="ui-card checks" id="checks"><header>Vor dem Gespräch<span id="ccount">3 von 5</span></header><div class="bar"><i id="cbar"></i></div><ul>
+          <li class="ok"><i></i><span>Geschäftszeiten geprüft</span></li>
+          <li class="ok"><i></i><span>Ansage abgespielt</span></li>
+          <li class="ok"><i></i><span>Taste 1: Kundendienst</span></li>
+          <li><i></i><span>Kontingent geprüft</span></li>
+          <li><i></i><span>Kundendaten abgefragt</span></li>
+        </ul></div></div>
+      </article>
+    </div>
+    <ul class="index more"><li data-rise><div class="row"><span class="k">Protokoll</span><h3>Hält jeden Anruf fest</h3><div><p>Aufnahme in Stereo, Transkript und Status. Der Einzelverbindungsnachweis kommt als CSV und PDF.</p><div class="tags"><span>Transkript</span><span>Aufnahme</span><span>CSV und PDF</span></div></div></div></li><li data-rise><div class="row"><span class="k">Ausgehend</span><h3>Ruft auch selbst an</h3><div><p>In Kampagnen, etwa für Terminerinnerungen und Rückfragen im Service.</p><div class="tags"><span>Kampagnen</span><span>Erinnerungen</span></div></div></div></li></ul>
+  </section>
+
+  <section class="s ops" id="betrieb" aria-labelledby="be-h">
+    <div class="head">
+      <h2 id="be-h" data-rise>Betrieb und Datenschutz</h2>
+      <p data-rise>Was mit den Daten passiert, legen Sie je Assistent fest. Den Betrieb übernehmen wir.</p>
+    </div>
+    <div class="claims">
+      <div data-rise><h3>EU-Verarbeitung <b>möglich</b></h3><p>Über Google Vertex AI EU oder die EU-Datenresidenz von OpenAI, je nach Einrichtung.</p></div>
+      <div data-rise><h3>Besetzt statt <b>schlechter Qualität</b></h3><p>Bei Überlast hört der Anrufer das Besetztzeichen. Jeder angenommene Anruf wird sauber abgeschlossen.</p></div>
+      <div data-rise><h3>Updates <b>ohne Abbruch</b></h3><p>Neue Versionen laufen ein, ohne laufende Gespräche zu trennen, verteilt auf mehrere Server.</p></div>
+      <div data-rise><h3>Aufnahme <b>mit Einwilligung</b></h3><p>Als Einstellung je Assistent: Melda fragt zu Beginn, ob aufgezeichnet werden darf.</p></div>
+    </div>
+  </section>
+
+  <section class="s" id="hoerproben" aria-labelledby="ho-h">
+    <div class="head">
+      <h2 id="ho-h" data-rise>So klingt Melda</h2>
+      <p data-rise>Drei typische Anrufe bei einem Onlineshop. Die Aufnahmen folgen, bis dahin der Wortlaut.</p>
+    </div>
+    <div class="samples">
+      <article class="sample" data-rise>
+        <h3>Fragt nach dem Paket</h3>
+        <blockquote><p><span>Anruferin</span>Ist meine Bestellung schon unterwegs?</p><p><span>Melda</span>Ja, sie liegt seit heute im Paketshop am Markt.</p></blockquote>
+        <p class="play"><i aria-hidden="true">▶</i>Hörprobe folgt</p>
+      </article>
+      <article class="sample" data-rise>
+        <h3>Verschiebt einen Termin</h3>
+        <blockquote><p><span>Anrufer</span>Ich kann am Donnerstag nicht.</p><p><span>Melda</span>Ich trage Sie für Freitag um 10 Uhr ein. Passt das?</p></blockquote>
+        <p class="play"><i aria-hidden="true">▶</i>Hörprobe folgt</p>
+      </article>
+      <article class="sample" data-rise>
+        <h3>Übergibt eine Reklamation</h3>
+        <blockquote><p><span>Anrufer</span>Die Maschine ist wieder kaputt.</p><p class="h"><span>Übergabe</span>Julia übernimmt, mit Bestellnummer und Anliegen.</p></blockquote>
+        <p class="play"><i aria-hidden="true">▶</i>Hörprobe folgt</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="s" id="preis" aria-labelledby="pr-h">
+    <div class="price">
+      <div class="price__big" data-rise>
+        <h2 id="pr-h" class="label" style="font-size:15px;color:var(--ink)">Preis</h2>
+        <span class="amt">ab 690 €<small>im Monat</small></span>
+        <span class="ph">Platzhalterpreis, die Pakete werden noch festgelegt</span>
+      </div>
+      <div class="price__in" data-rise>
+        <ul>
+          <li>Einrichtung und Betrieb durch EuraTel</li>
+          <li>Eigene Testnummer vor dem Start</li>
+          <li>Übergabe an Menschen, wenn Sie es wünschen</li>
+          <li>Paket nach Ihrem Anrufaufkommen</li>
+        </ul>
+        <a class="btn btn--ink" href="#testen" data-mode="termin" style="justify-self:start">Angebot im Termin besprechen <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="testen" aria-labelledby="te-h">
+    <div class="test">
+      <div class="test__num" data-rise>
+        <h2 id="te-h" class="label" style="font-size:15px;color:var(--ink)">Testnummer</h2>
+        <a href="tel:+4934100000000">0341<br>000 000 00</a>
+        <p>Rufen Sie an und stellen Sie Melda die Fragen Ihrer Kunden. Oder vereinbaren Sie einen Termin, dann besprechen wir Ihren Einsatz.</p>
+        <span class="ph">Platzhalter: die echte Testnummer folgt zum Start</span>
+      </div>
+      <form id="form" action="mailto:hallo@melda.example" method="post" enctype="text/plain" novalidate data-rise>
+        <h3>Termin oder Rückruf</h3>
+        <fieldset class="choice"><legend>Ich möchte</legend>
+          <label><input type="radio" name="art" value="termin" id="art-termin" checked> einen Termin</label>
+          <label><input type="radio" name="art" value="rueckruf" id="art-rueckruf"> einen Rückruf</label>
+        </fieldset>
+        <div class="f"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" hidden>Bitte Ihren Namen eintragen.</p></div>
+        <div class="f"><label for="f-firma">Firma</label><input id="f-firma" name="firma" autocomplete="organization" required aria-describedby="e-firma"><p class="err" id="e-firma" hidden>Bitte den Namen Ihrer Firma eintragen.</p></div>
+        <div class="f"><label for="f-tel">Rufnummer</label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" required aria-describedby="e-tel"><p class="err" id="e-tel" hidden>Bitte eine Rufnummer mit Vorwahl eintragen.</p></div>
+        <div class="f"><label for="f-zeit">Wann passt es Ihnen?</label><select id="f-zeit" name="zeit"><option>Vormittags</option><option>Mittags</option><option>Nachmittags</option></select></div>
+        <div class="f"><label for="f-mail">E-Mail (freiwillig)</label><input id="f-mail" name="email" type="email" autocomplete="email" aria-describedby="e-mail"><p class="err" id="e-mail" hidden>Bitte eine E-Mail-Adresse mit @ eintragen.</p></div>
+        <button class="btn btn--ink" type="submit" id="fsubmit">Termin anfragen <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <p id="fstatus" role="status"></p>
+        <p class="formnote">Platzhalter: Terminbuchung und Formular werden später angebunden. Im Entwurf wird nichts gesendet.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="s" id="fragen" aria-labelledby="fr-h">
+    <div class="head">
+      <h2 id="fr-h" data-rise>Fragen vor dem ersten Anruf</h2>
+    </div>
+    <div class="faq">
+      <div><h3>Welche Sprachen spricht Melda?</h3><p>Deutsch. Die Spracherkennung ist fest auf Deutsch eingestellt.</p></div>
+      <div><h3>Was passiert, wenn Melda nicht weiterweiß?</h3><p>Das legen Sie fest. Auf Wunsch verbindet Melda an Ihr Team oder an das EuraTel Service Center. Ohne Übergabe nimmt sie eine Rückrufbitte auf.</p></div>
+      <div><h3>Brauche ich ein eigenes Serviceteam?</h3><p>Nein. Melda läuft auch ganz ohne Übergabe. Möchten Sie Menschen dahinter, übernimmt Ihr Team oder das EuraTel Service Center.</p></div>
+      <div><h3>Muss ich selbst etwas einrichten?</h3><p>Nein. Einrichtung und Betrieb übernehmen wir. Sie prüfen jeden Entwurf über die Testnummer.</p></div>
+      <div><h3>Wo landen die Ergebnisse?</h3><p>Als Zusammenfassung per E-Mail, im Zulip-Chat oder über eine Schnittstelle in Ihrem System.</p></div>
+            <div><h3>Was kostet Melda?</h3><p>Die Pakete beginnen bei 690 € im Monat. Das genaue Angebot richtet sich nach Ihrem Anrufaufkommen.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer aria-labelledby="ft-h">
+  <div class="fcta">
+    <h2 id="ft-h">Hören Sie Melda am eigenen Telefon.</h2>
+    <div class="btns"><a class="btn btn--mustard" href="#testen" data-mode="termin">Termin vereinbaren <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a><a class="btn btn--line" style="color:var(--chalk);box-shadow:inset 0 0 0 1.5px var(--chalk)" href="tel:+4934100000000">0341 000 000 00 anrufen</a></div>
+  </div>
+  <p class="word" aria-hidden="true">Melda<span>.</span></p>
+  <div class="legal">
+    <span>© 2026 Melda, ein Angebot der EuraTel GmbH, Leipzig</span>
+    <nav aria-label="Fußzeile"><a href="#gespraech">Ein Anruf</a><a href="#funktionen">Funktionen</a><a href="#betrieb">Betrieb und Datenschutz</a><a href="#fragen">Fragen</a></nav>
+  </div>
+</footer>
+
+<div class="pbar" id="pbar"><a class="btn btn--ink" href="tel:+4934100000000">Testnummer anrufen</a><a class="btn btn--line" href="#testen" data-mode="termin">Termin vereinbaren</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+const hasG = typeof gsap !== 'undefined';
+const C = {chalk:'#f7f6f2', graphite:'#1e1e1b', mustard:'#e6b325', muted:'#67665f', line:'#dad8cf'};
+
+/* --- forms (no endpoint yet: honest status, errors under fields) --- */
+const telOk = v => /[0-9]{6,}/.test(v.replace(/\D/g, ''));
+function validate(checks, statusEl, okText) {
+  let first = null, n = 0;
+  for (const [id, eid, ok] of checks) {
+    const el = document.getElementById(id), er = document.getElementById(eid), good = ok(el.value);
+    er.hidden = good; el.setAttribute('aria-invalid', String(!good));
+    if (!good) { n++; first = first || el; }
+  }
+  if (first) { first.focus(); statusEl.textContent = n === 1 ? 'Ein Feld braucht noch eine Angabe.' : n + ' Felder brauchen noch eine Angabe.'; return; }
+  statusEl.textContent = okText;
+}
+const form = document.getElementById('form');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  validate([['f-name','e-name',v=>v.trim().length>1],['f-firma','e-firma',v=>v.trim().length>1],['f-tel','e-tel',telOk],['f-mail','e-mail',v=>!v||/.+@.+\..+/.test(v)]],
+    document.getElementById('fstatus'), 'Alles ausgefüllt. Im Entwurf wird die Anfrage noch nicht gesendet.');
+});
+document.getElementById('qform').addEventListener('submit', e => {
+  e.preventDefault();
+  validate([['q-name','eq-name',v=>v.trim().length>1],['q-tel','eq-tel',telOk]],
+    document.getElementById('qstatus'), 'Alles ausgefüllt. Im Entwurf wird die Anfrage noch nicht gesendet.');
+});
+const fsub = document.getElementById('fsubmit');
+const setMode = m => {
+  const r = document.getElementById(m === 'rueckruf' ? 'art-rueckruf' : 'art-termin'); r.checked = true;
+  fsub.firstChild.textContent = m === 'rueckruf' ? 'Rückruf anfordern ' : 'Termin anfragen ';
+};
+form.addEventListener('change', e => { if (e.target.name === 'art') setMode(e.target.value); });
+document.querySelectorAll('[data-mode]').forEach(a => a.addEventListener('click', () => setMode(a.dataset.mode)));
+
+/* --- phone bar: shows after the hero, steps aside at the form and footer --- */
+const pbar = document.getElementById('pbar');
+let pastHero = false, atEnd = false;
+const pb = () => pbar.classList.toggle('on', pastHero && !atEnd);
+new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; pb(); }).observe(document.querySelector('.hero'));
+const endIO = new Set();
+const endObs = new IntersectionObserver(ens => { ens.forEach(en => en.isIntersecting ? endIO.add(en.target) : endIO.delete(en.target)); atEnd = endIO.size > 0; pb(); });
+['testen', 'rueckruf-kurz'].forEach(id => endObs.observe(document.getElementById(id))); endObs.observe(document.querySelector('footer'));
+
+/* --- waveforms: drawn on the one clock --- */
+function makeWave(cv, opts) {
+  const ctx = cv.getContext('2d');
+  let w = 0, h = 0, dpr = 1;
+  let last = null;
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; if (last) draw(...last); };
+  const draw = (t, amp, color, split) => {
+    last = [t, amp, color, split];
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    const gap = opts.gap, bw = opts.bar, n = Math.floor(w / gap);
+    for (let i = 0; i < n; i++) {
+      const x = i * gap, k = i / n;
+      const env = 0.25 + 0.75 * Math.abs(Math.sin(k * 9.1 + t * 0.6)) * Math.abs(Math.sin(k * 3.3 - t * 0.35));
+      const jitter = 0.55 + 0.45 * Math.sin(i * 12.9898 + t * (2.2 + (i % 5) * 0.3));
+      const a = Math.max(0.06, amp * env * jitter);
+      const bh = Math.max(2, a * h * 0.92);
+      ctx.fillStyle = (split != null && k > split) ? C.mustard : color;
+      ctx.beginPath(); ctx.roundRect(x, (h - bh) / 2, bw, bh, bw / 2); ctx.fill();
+    }
+  };
+  size(); new ResizeObserver(size).observe(cv);
+  return draw;
+}
+const heroDraw = makeWave(document.getElementById('heroWave'), {gap: 7, bar: 3});
+const stageDraw = makeWave(document.getElementById('stageWave'), {gap: 6, bar: 2.5});
+
+/* static frames for reduced motion or missing GSAP */
+if (reduce || !hasG) {
+  heroDraw(2.4, 0.7, C.graphite, 0.72);
+  stageDraw(1.2, 0.5, C.graphite, null);
+  document.getElementById('clock').textContent = '02:14';
+  document.getElementById('status').textContent = 'Anruf beendet, Zusammenfassung versendet';
+  document.querySelectorAll('.sub').forEach(li => li.style.opacity = 1);
+}
+
+if (hasG && !reduce) {
+  root.classList.add('js');
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* smooth scroll on the same clock */
+  let lenis = null;
+  if (typeof Lenis !== 'undefined') {
+    lenis = new Lenis({lerp: 0.12});
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href'); if (id.length < 2) return;
+      const el = document.querySelector(id); if (!el) return;
+      e.preventDefault(); lenis.scrollTo(el, {offset: id === '#gespraech' ? 0 : -60});
+      el.setAttribute('tabindex', '-1'); el.focus({preventScroll: true});
+    }));
+  }
+
+  /* nav: steps aside on the way down, returns on the way up */
+  const nav = document.getElementById('nav');
+  let lastY = 0;
+  ScrollTrigger.create({start: 0, end: 'max', onUpdate: s => {
+    const y = s.scroll();
+    nav.classList.toggle('is-scrolled', y > 10);
+    nav.classList.toggle('is-hidden', y > 400 && y > lastY && !nav.contains(document.activeElement));
+    lastY = y;
+  }});
+  /* current section in nav */
+  document.querySelectorAll('.nav ul a').forEach(a => {
+    const sec = document.querySelector(a.getAttribute('href'));
+    ScrollTrigger.create({trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: s => a.setAttribute('aria-current', s.isActive ? 'true' : 'false')});
+  });
+
+  /* hero intro: the receiver is lifted */
+  const tl = gsap.timeline({defaults: {ease: 'expo.out'}});
+  tl.from('.hero h1 .ln > span', {yPercent: 105, duration: 1.1, stagger: 0.08})
+    .from('.hero__kick .label', {y: 10, opacity: 0, duration: .6, stagger: .04}, 0.2)
+    .from('[data-intro]', {y: 18, opacity: 0, duration: .8, stagger: .06}, 0.35)
+    .from('#heroWave', {scaleY: 0, duration: 1, transformOrigin: '50% 50%'}, 0.15);
+
+  /* hero idle wave + pointer */
+  let ptr = 0.55, ptrT = 0.55, heroOn = true;
+  addEventListener('pointermove', e => { ptrT = 0.45 + 0.5 * (1 - Math.abs(e.clientY / innerHeight - 0.7)); }, {passive: true});
+  ScrollTrigger.create({trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: s => heroOn = s.isActive});
+
+  /* the signature: one driver, p = call progress */
+  const lines = [...document.querySelectorAll('#lines .sub')];
+  const ol = document.getElementById('lines');
+  const endcta = document.getElementById('endcta');
+  const clock = document.getElementById('clock'), status = document.getElementById('status'), card = document.getElementById('handcard'), prog = document.getElementById('prog');
+  let p = 0, stageOn = false;
+  const HAND_IN = 0.47, HAND_OUT = 0.80;
+  const mix = (a, b, k) => gsap.utils.interpolate(a, b, k);
+  function ground(p) {
+    // 0 chalk -> 1 mustard -> 0 chalk
+    const k = gsap.utils.clamp(0, 1, Math.min((p - HAND_IN) / 0.06, (HAND_OUT - p) / 0.06));
+    root.style.setProperty('--bg', mix(C.chalk, C.mustard, k));
+    root.style.setProperty('--sub', mix(C.muted, '#4a3a0a', k));
+    root.style.setProperty('--rule', mix(C.line, '#c9a23a', k));
+    return k;
+  }
+  function render() {
+    const secs = Math.round(p * 134);
+    clock.textContent = String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0');
+    let cur = 0;
+    lines.forEach((li, i) => { if (p >= +li.dataset.at) cur = i; });
+    lines.forEach((li, i) => {
+      const at = +li.dataset.at, shown = p >= at;
+      gsap.to(li, {opacity: !shown ? 0 : (i === cur ? 1 : 0.22), y: shown ? 0 : 24, duration: .5, ease: 'power3.out', overwrite: true});
+    });
+    gsap.to(ol, {y: -(lines[cur].offsetTop + lines[cur].offsetHeight / 2), duration: .7, ease: 'power3.out', overwrite: true});
+    const k = ground(p);
+    const s = p < 0.03 ? 'Es klingelt' : p < HAND_IN ? (lines[cur].classList.contains('caller') ? 'Anrufer spricht' : 'Melda spricht') : p < 0.62 ? 'Melda kündigt an, Julia übernimmt' : p < 0.84 ? 'Julia spricht' : 'Anruf beendet';
+    if (status.textContent !== s) status.textContent = s;
+    const cardOn = p > HAND_IN - 0.02 && p < 0.85, endOn = p >= 0.86;
+    gsap.to(card, {autoAlpha: cardOn ? 1 : 0, y: cardOn ? 0 : 16, duration: .5, ease: 'power3.out', overwrite: true});
+    gsap.to(endcta, {autoAlpha: endOn ? 1 : 0, y: endOn ? 0 : 16, duration: .5, ease: 'power3.out', overwrite: true});
+    prog.textContent = p < 0.97 ? 'Scrollen spielt das Gespräch ab' : 'Gespräch beendet';
+    return k;
+  }
+  ScrollTrigger.create({
+    trigger: '#gespraech', start: 'top top', end: 'bottom bottom', invalidateOnRefresh: true,
+    onUpdate: s => { p = s.progress; render(); },
+    onToggle: s => { stageOn = s.isActive; if (!s.isActive) ground(s.progress > 0.5 ? 1 : 0); }
+  });
+  ScrollTrigger.create({trigger: '#gespraech', start: 'top bottom', end: 'bottom top', onToggle: s => stageOn = s.isActive});
+  render();
+
+  /* logo marquee: slow drift, pauses under the pointer and off screen */
+  const track = document.getElementById('marqTrack');
+  let mx = 0, mOn = true, mHover = false;
+  const marq = document.getElementById('marq');
+  marq.addEventListener('pointerenter', () => mHover = true); marq.addEventListener('pointerleave', () => mHover = false);
+  ScrollTrigger.create({trigger: marq, start: 'top bottom', end: 'bottom top', onToggle: s => mOn = s.isActive});
+  const setX = gsap.quickSetter(track, 'x', 'px');
+
+  /* one clock for waves and marquee */
+  gsap.ticker.add((time, dt) => {
+    if (mOn && !mHover) { const half = track.scrollWidth / 2; mx = (mx - dt * 0.035) % half; setX(mx); }
+    ptr += (ptrT - ptr) * 0.06;
+    if (heroOn) heroDraw(time, ptr, C.graphite, 0.72);
+    if (stageOn) {
+      const speaking = p > 0.02 && p < 0.86;
+      const human = p > 0.6 && p < 0.84;
+      stageDraw(time * (speaking ? 1 : 0.2), speaking ? 0.8 : 0.12, human ? C.graphite : C.graphite, null);
+    }
+  });
+
+  /* ---- v1 visuals, each paused off screen ---- */
+  const whenVisible = (el, tl) => ScrollTrigger.create({trigger: el, start: 'top bottom', end: 'bottom top', onToggle: s => s.isActive ? tl.play() : tl.pause()});
+
+  /* hero cards: three short scenes, one after another */
+  const sets = gsap.utils.toArray('#heroUi .hset');
+  gsap.set('#heroUi .ui-card', {transformOrigin: '50% 100%'});
+  const htl = gsap.timeline({repeat: -1, delay: 1.2});
+  sets.forEach((set, i) => {
+    const cards = set.querySelectorAll('.ui-card'), next = sets[(i + 1) % sets.length];
+    htl.fromTo(cards, {y: 18, autoAlpha: 0}, {y: 0, autoAlpha: 1, duration: .7, ease: 'expo.out', stagger: .18}, i === 0 ? 0 : '>')
+       .to(cards, {y: -10, autoAlpha: 0, duration: .45, ease: 'power3.in', stagger: .08}, '+=2.6');
+  });
+  whenVisible('.hero', htl);
+  /* hero mini wave */
+  const minis = gsap.utils.toArray('#heroUi .mini i');
+  const mtl = gsap.timeline({repeat: -1}).to(minis, {scaleY: () => gsap.utils.random(.35, 1.25), duration: .35, ease: 'sine.inOut', stagger: {each: .03, repeat: 1, yoyo: true}});
+  whenVisible('.hero', mtl);
+
+  /* protocol: Melda types, answers, the call goes on, a row changes status */
+  const ptl = gsap.timeline({repeat: -1, repeatDelay: 2.4});
+  ptl.set(['#answer', '#srcs', '#m3', '#m4'], {autoAlpha: 0, y: 8}).set('#typing', {display: 'inline-flex', autoAlpha: 1})
+     .to('#typing i', {y: -4, duration: .3, ease: 'sine.inOut', stagger: {each: .12, repeat: 5, yoyo: true}})
+     .set('#typing', {display: 'none'})
+     .to('#answer', {autoAlpha: 1, y: 0, duration: .5, ease: 'expo.out'})
+     .to('#srcs', {autoAlpha: 1, y: 0, duration: .5, ease: 'expo.out'}, '-=.2')
+     .to('#m3', {autoAlpha: 1, y: 0, duration: .5, ease: 'expo.out'}, '+=1.2')
+     .to('#m4', {autoAlpha: 1, y: 0, duration: .5, ease: 'expo.out'}, '+=.8')
+     .call(() => { const r = document.getElementById('runPill'); r.className = 'pill'; r.textContent = 'Erledigt'; }, null, '+=.6')
+     .call(() => { const r = document.getElementById('runPill'); r.className = 'pill run'; r.textContent = 'Läuft'; }, null, '+=2.4');
+  whenVisible('#protokoll', ptl);
+
+  /* pulses along the lines of the two diagrams */
+  function pulses(svg, sel, group, color) {
+    if (!svg) return null;
+    const paths = [...svg.querySelectorAll(sel)], g = svg.querySelector(group), ns = 'http://www.w3.org/2000/svg';
+    const tl = gsap.timeline({repeat: -1});
+    paths.forEach((path, i) => {
+      const len = path.getTotalLength(), c = document.createElementNS(ns, 'circle');
+      c.setAttribute('r', 4); c.setAttribute('fill', color || '#e6b325'); c.setAttribute('opacity', 0); g.appendChild(c);
+      const o = {t: 0};
+      const at = i === 0 ? 0 : 0.7 + (i - 1) * 0.9;
+      tl.to(o, {t: 1, duration: i === 0 ? .7 : 1, ease: 'power1.inOut', onStart: () => c.setAttribute('opacity', 1), onUpdate: () => { const pt = path.getPointAtLength(o.t * len); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); }, onComplete: () => c.setAttribute('opacity', 0)}, at);
+    });
+    tl.to({}, {duration: .8});
+    return tl;
+  }
+  const f1 = pulses(document.querySelector('#flow svg.h'), '.fp', '.pulses'), f2 = pulses(document.querySelector('#flow svg.v'), '.fp', '.pulses');
+  ScrollTrigger.create({trigger: '#flow', start: 'top bottom', end: 'bottom top', onToggle: s => [f1, f2].forEach(t => t && (s.isActive ? t.play() : t.pause()))});
+  const h1t = pulses(document.querySelector('#hub svg'), '.hp', '.hpulses');
+  if (h1t) whenVisible('#hub', h1t);
+
+  /* routing stack: the request comes in, Julia takes it */
+  const st = gsap.utils.toArray('#stack .ui-card');
+  const stl = gsap.timeline({repeat: -1, repeatDelay: 1.6});
+  stl.fromTo(st[0], {y: 20, autoAlpha: 0}, {y: 0, autoAlpha: 1, duration: .6, ease: 'expo.out'})
+     .fromTo(st[0].querySelector('.acc'), {scale: 1}, {scale: .92, duration: .12, yoyo: true, repeat: 1}, '+=1')
+     .fromTo(st[1], {y: 20, autoAlpha: 0}, {y: 0, autoAlpha: 1, duration: .6, ease: 'expo.out'}, '+=.2')
+     .fromTo(st[2], {y: 20, autoAlpha: 0}, {y: 0, autoAlpha: .55, duration: .6, ease: 'expo.out'}, '+=.4')
+     .to(st, {autoAlpha: 0, y: -8, duration: .4, stagger: .06}, '+=2');
+  whenVisible('#stack', stl);
+
+  /* rules: the last two checks run, then start over */
+  const cl = gsap.utils.toArray('#checks li'), cc = document.getElementById('ccount');
+  const ctl = gsap.timeline({repeat: -1, repeatDelay: 1.8});
+  ctl.call(() => { cl.forEach((li, i) => li.classList.toggle('ok', i < 3)); cc.textContent = '3 von 5'; }).set('#cbar', {scaleX: .6})
+     .call(() => { cl[3].classList.add('ok'); cc.textContent = '4 von 5'; }, null, '+=1.2').to('#cbar', {scaleX: .8, duration: .5, ease: 'power3.out'}, '<')
+     .call(() => { cl[4].classList.add('ok'); cc.textContent = '5 von 5'; }, null, '+=1.2').to('#cbar', {scaleX: 1, duration: .5, ease: 'power3.out'}, '<');
+  whenVisible('#checks', ctl);
+
+  /* reveals: settle like a receiver put down */
+  gsap.utils.toArray('[data-rise]').forEach(el => {
+    gsap.to(el, {opacity: 1, y: 0, duration: .9, ease: 'expo.out', scrollTrigger: {trigger: el, start: 'top 88%', once: true}});
+  });
+  /* steps: the line connects the stations */
+  gsap.to('#stepbar', {scaleX: 1, ease: 'none', scrollTrigger: {trigger: '#steps', start: 'top 75%', end: 'top 35%', scrub: true}});
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>

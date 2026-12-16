@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melda: Rufen Sie an, Melda hebt ab</title>
+<meta name="description" content="Zweite alternative Fassung der Melda-Seite: zum Ausprobieren, mit Vorher-Nachher-Vergleich, Funktionsraster und Fragen im Chat.">
+<meta name="claude:search" content="Zweite Alternative der Melda-Website, hell und grafisch mit sichtbaren schwarzen Rasterlinien und Senf-Flächen. Ein Probeanruf zum Anklicken im Hero, ein Vorher-Nachher-Regler, ein Bento-Raster der Funktionen, Branchen als Tabs, Fragen als Chat, Preisblock ab 690 Euro als Platzhalter.">
+<meta name="theme-color" content="#f7f6f2"><meta property="og:title" content="Melda: Rufen Sie an, Melda hebt ab"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%23e6b325'/%3E%3Cpath d='M5 15v-4m3.5 6V7m3.5 9V9m3.5 5v-2M19 13v-2' stroke='%231e1e1b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fw')</script>
+<style>
+.fw .hero h1{visibility:hidden}
+:root{--paper:#f7f6f2;--ink:#1e1e1b;--mut:#5f5e58;--m:#e6b325;--soft:#faedc2;--b:2px solid #1e1e1b;--pad:clamp(20px,3vw,40px);--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);color:var(--ink)}
+body{margin:0;font:400 17px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}p{margin:0}h1,h2,h3{margin:0;font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.95}
+.cap{font:500 12px/1.3 "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;text-decoration:none}.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--m);outline-offset:2px}
+.wrap{max-width:1440px;margin:0 auto;border-left:var(--b);border-right:var(--b)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 24px;border:var(--b);font:600 16px Geist,sans-serif;text-decoration:none;cursor:pointer;background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--m);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--m)}.btn:hover svg{transform:translateX(4px)}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--m)}
+.btn--l{background:var(--paper);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}.btn--l:hover{box-shadow:7px 7px 0 var(--ink)}
+.btn--m{background:var(--m);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}.btn--m:hover{box-shadow:7px 7px 0 var(--ink)}
+
+/* top */
+.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:var(--b)}
+.top .wrap{display:flex;align-items:stretch;min-height:64px}
+.top a{text-decoration:none;display:flex;align-items:center;padding:0 20px;border-right:var(--b);font-weight:500;font-size:15px;transition:background-color .2s}
+.top a:hover{background:var(--soft)}
+.top .brand{font:800 22px "Bricolage Grotesque",sans-serif;gap:10px;letter-spacing:-.03em}
+.top .brand i{width:26px;height:26px;background:var(--m);display:grid;place-items:center;border:var(--b)}
+.top .sp{flex:1;border-right:var(--b)}
+.top .go{background:var(--ink);color:var(--paper);border-right:0}.top .go:hover{background:#3a3934}
+.top .go span{transition:transform .3s var(--ease)}.top .go:hover span{transform:translateX(4px)}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.hero__l{padding:calc(var(--pad)*1.6) var(--pad);display:grid;gap:28px;align-content:space-between;border-right:var(--b)}
+.hero h1{font-size:clamp(60px,8.6vw,150px)}
+.hero h1 mark{background:var(--m);color:inherit;padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero__l>p{font-size:20px;max-width:34ch}
+.btns{display:flex;flex-wrap:wrap;gap:16px}
+.demo{display:grid;grid-template-rows:auto auto 1fr auto;background:#fff}
+.demo__h{display:flex;justify-content:space-between;padding:14px var(--pad);border-bottom:var(--b)}
+.demo__h b{display:flex;align-items:center;gap:8px}
+.live{width:9px;height:9px;border-radius:50%;background:#2f8f4e}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:16px var(--pad);border-bottom:var(--b)}
+.chips p{width:100%;font-size:14px;color:var(--mut);margin-bottom:4px}
+.chip{border:var(--b);background:var(--paper);padding:10px 14px;font:500 14px Geist,sans-serif;cursor:pointer;transition:transform .2s var(--ease),background-color .2s}
+.chip:hover{transform:translateY(-3px);background:var(--soft)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chat{padding:20px var(--pad);display:flex;flex-direction:column;gap:12px;min-height:300px}
+.b{max-width:84%;padding:12px 14px;border:var(--b);font-size:15px}
+.b small{display:block;font:500 11px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;color:var(--mut)}
+.b.u{align-self:flex-end;background:var(--paper)}
+.b.a{background:var(--ink);color:var(--paper)}.b.a small{color:#b4b2aa}
+.b.h{background:var(--m)}.b.h small{color:#4a3a0a}
+.cur{display:inline-block;width:.5em;height:1em;background:currentColor;vertical-align:-2px;margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.out{border-top:var(--b);padding:14px var(--pad);display:flex;justify-content:space-between;gap:12px;font-size:14px;background:var(--soft)}
+.out b{font-weight:600}
+
+/* marquee */
+.mq{background:var(--m);border-top:var(--b);border-bottom:var(--b);overflow:hidden;white-space:nowrap}
+.mq__t{display:inline-flex;font:800 clamp(28px,3.4vw,52px)/1.6 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;will-change:transform}
+.mq__t span{padding-right:.3em}
+
+section.s{border-bottom:var(--b)}
+.sh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border-bottom:var(--b)}
+.sh h2{font-size:clamp(40px,5vw,84px);padding:calc(var(--pad)*1.4) var(--pad);border-right:var(--b)}
+.sh p{padding:calc(var(--pad)*1.4) var(--pad);align-self:end;font-size:18px;color:var(--mut)}
+.sh .cap{display:block;color:var(--ink);margin-bottom:16px}
+
+/* compare */
+.cmp{padding:calc(var(--pad)*1.4) var(--pad);background:#e3e1da;color:#4e4d48;transition:background-color .5s var(--ease),color .5s var(--ease)}
+.cmp[data-on="true"]{background:var(--ink);color:var(--paper)}
+.sw{display:inline-grid;grid-template-columns:1fr 1fr;border:var(--b);background:var(--paper);margin-bottom:40px}
+.cmp[data-on="true"] .sw{border-color:var(--paper)}
+.sw button{all:unset;cursor:pointer;padding:16px 28px;font:800 clamp(22px,2.4vw,36px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:var(--ink);transition:background-color .25s}
+.sw button+button{border-left:var(--b)}
+.sw button:hover{background:var(--soft)}
+.sw button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.sw #sw1[aria-pressed="true"]{background:var(--m);color:var(--ink)}
+.sw button:focus-visible{outline:3px solid var(--m);outline-offset:-6px}
+.cmp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 var(--pad)}
+.cmp li{border-top:2px solid currentColor;padding:18px 0 26px;display:grid}
+.cmp .k{font:500 12px "Geist Mono",monospace;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.cmp[data-on="true"] .k{color:var(--m)}
+.cmp .v{grid-area:2/1;font-size:clamp(22px,2.2vw,34px);font-weight:500;line-height:1.2;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.cmp .v.on{opacity:0;transform:translateY(12px)}
+.cmp[data-on="true"] .v.on{opacity:1;transform:none}
+.cmp[data-on="true"] .v.off{opacity:0;transform:translateY(-12px)}
+.cmp .v.off{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#b9b7ae}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(230px,auto)}
+.t{border-right:var(--b);border-bottom:var(--b);padding:var(--pad);display:flex;flex-direction:column;gap:14px;transition:background-color .3s}
+.t:hover{background:#fff}
+.t:nth-child(4n){border-right:0}
+.t h3{font-size:clamp(24px,2vw,32px);letter-spacing:-.03em}
+.t p{color:var(--mut);font-size:15px}
+.t .cap{color:var(--mut)}
+.t.big{grid-column:span 2;grid-row:span 2;background:var(--soft)}
+.t.big:hover{background:#f7e3a6}
+.t.dark{background:var(--ink);color:var(--paper)}.t.dark p,.t.dark .cap{color:#b4b2aa}.t.dark:hover{background:#2b2b27}
+.t.wide{grid-column:span 2}
+.grp{margin-top:auto;display:grid;gap:8px}
+.grp div{display:flex;justify-content:space-between;align-items:center;border:var(--b);background:#fff;padding:10px 12px;font-size:14px;font-weight:500;transition:transform .3s var(--ease)}
+.grp div em{font:500 12px "Geist Mono",monospace;font-style:normal;color:var(--mut)}
+.grp div.on{background:var(--ink);color:var(--paper);transform:translateX(8px)}.grp div.on em{color:var(--m)}
+.tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border:var(--b);padding:5px 9px;font:500 12px "Geist Mono",monospace;background:var(--paper);color:var(--ink)}
+.t.dark .tags span{border-color:var(--paper);background:transparent;color:var(--paper)}
+
+/* tabs */
+.tp[hidden]{display:none}
+.tabs{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.tl{border-right:var(--b);display:flex;flex-direction:column}
+.tl button{all:unset;cursor:pointer;padding:26px var(--pad);border-bottom:var(--b);font:800 clamp(24px,2.4vw,38px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;display:flex;justify-content:space-between;align-items:center;transition:background-color .2s,padding .3s var(--ease)}
+.tl button:hover{background:var(--soft);padding-left:calc(var(--pad) + 10px)}
+.tl button[aria-selected="true"]{background:var(--m)}
+.tl button:focus-visible{outline:3px solid var(--ink);outline-offset:-6px}
+.tl button::after{content:"→";font-family:Geist,sans-serif;font-weight:500}
+.tp{padding:calc(var(--pad)*1.4) var(--pad);display:grid;gap:28px;align-content:start}
+.tp blockquote{margin:0;font:700 clamp(30px,3.4vw,54px)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.tp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border:var(--b)}
+.tp li{padding:16px;border-right:var(--b);font-size:15px}.tp li:last-child{border-right:0}
+.tp li b{display:block;font-weight:600;margin-bottom:6px}
+.tp .res{font-size:18px;max-width:60ch}
+
+/* human */
+.human{background:var(--ink);color:var(--paper)}
+.human .wrap{border-color:var(--paper)}
+.human h2{font-size:clamp(44px,6.4vw,112px);padding:calc(var(--pad)*1.6) var(--pad) var(--pad)}
+.human h2 em{font-style:normal;color:var(--m)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--paper)}
+.opts div{padding:var(--pad);border-right:2px solid var(--paper);display:grid;gap:10px}.opts div:last-child{border-right:0}
+.opts b{font:700 26px "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.opts p{color:#b4b2aa}
+.logos{border-top:2px solid var(--paper);background:var(--paper);color:var(--ink);padding:var(--pad)}
+.logos ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:22px 36px;align-items:center}
+.logos img{display:block;filter:grayscale(1);mix-blend-mode:multiply;opacity:.8;transition:filter .3s,opacity .3s}
+.logos li:hover img{filter:none;opacity:1}
+
+/* price */
+.price{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.price__a{background:var(--m);padding:calc(var(--pad)*1.4) var(--pad);border-right:var(--b);display:grid;gap:18px;align-content:space-between}
+.price__a .amt{font:800 clamp(80px,9vw,160px)/.85 "Bricolage Grotesque",sans-serif;letter-spacing:-.05em}
+.ph{display:inline-block;justify-self:start;font:500 12px "Geist Mono",monospace;background:var(--paper);border:var(--b);padding:5px 9px}
+.inc{display:grid;grid-template-columns:1fr 1fr}
+.inc>div{padding:calc(var(--pad)*1.4) var(--pad)}.inc>div:first-child{border-right:var(--b)}
+.inc ul{list-style:none;margin:18px 0 0;padding:0}
+.inc li{padding:12px 0;border-top:1px solid #cfcdc4;display:flex;gap:10px}
+.inc li::before{content:"✓";font-weight:700}
+.inc div:last-child li::before{content:"+"}
+
+/* faq chat */
+.fq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.fq__q{border-right:var(--b);padding:var(--pad);display:grid;gap:10px;align-content:start}
+.fq__q button{text-align:left;border:var(--b);background:#fff;padding:14px 16px;font:500 16px Geist,sans-serif;cursor:pointer;transition:transform .2s var(--ease),background-color .2s}
+.fq__q button:hover{transform:translateX(6px);background:var(--soft)}
+.fq__q button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.fq__c{padding:var(--pad);display:flex;flex-direction:column;gap:12px;min-height:420px;max-height:560px;overflow:auto;background:#fff}
+
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+.ct__l{padding:calc(var(--pad)*1.4) var(--pad);border-right:var(--b);display:grid;gap:24px;align-content:start}
+.ct__l h2{font-size:clamp(44px,5.4vw,92px)}
+.ct__l .num{font:500 clamp(34px,3.6vw,56px)/1 "Geist Mono",monospace;letter-spacing:-.05em;text-decoration:none;justify-self:start;transition:transform .3s var(--ease)}
+.ct__l .num:hover{transform:translate(-3px,-3px)}
+form{padding:calc(var(--pad)*1.4) var(--pad);display:grid;gap:16px;align-content:start}
+.f{display:grid;gap:6px}.f label{font-weight:500;font-size:14px}
+.f input{height:54px;border:var(--b);background:#fff;padding:0 14px;font:400 16px Geist,sans-serif}
+.f input:focus-visible{outline:3px solid var(--m);outline-offset:0}
+.err{color:#9a2b16;font-size:14px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:var(--b)}
+.seg label{position:relative;cursor:pointer}.seg label+label{border-left:var(--b)}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:52px;font-weight:500;transition:background-color .2s}
+.seg label:hover span{background:var(--soft)}
+.seg input:checked+span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+span{outline:3px solid var(--m);outline-offset:-5px}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:500;font-size:14px;margin-bottom:6px}
+#fstatus{min-height:1.4em;font-size:15px}
+.note{font-size:14px;color:var(--mut)}
+
+footer{background:var(--m);border-top:var(--b);overflow:hidden}
+.fmq{white-space:nowrap;border-bottom:var(--b)}
+.fmq__t{display:inline-flex;font:800 clamp(80px,13vw,220px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.05em}
+.fmq__t a{text-decoration:none;padding-right:.4em}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:8px var(--pad);font-size:14px}
+.legal nav{display:flex;gap:20px}.legal a{text-decoration:none;padding:12px 0;display:inline-block}.legal a:hover{text-decoration:underline}
+
+@media (max-width:1023px){
+ .hero .wrap,.sh,.tabs,.price,.fq,.ct{grid-template-columns:1fr}
+ .hero__l,.sh h2,.tl,.price__a,.fq__q,.ct__l{border-right:0;border-bottom:var(--b)}
+ .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .t:nth-child(4n){border-right:var(--b)}.t:nth-child(2n){border-right:0}
+ .t.big{grid-row:auto}
+ .top .opt{display:none}
+}
+@media (max-width:639px){
+ body{font-size:16px}
+ .wrap{border-left:0;border-right:0}
+ .top .sp{display:none}.top .brand{flex:1}
+ .cmp ul{grid-template-columns:1fr}
+ .sw button{padding:14px 16px}
+ .bento{grid-template-columns:1fr}.t,.t.big,.t.wide{grid-column:auto;border-right:0!important}
+ .tp ul{grid-template-columns:1fr}.tp li{border-right:0;border-bottom:var(--b)}.tp li:last-child{border-bottom:0}
+ .opts{grid-template-columns:1fr}.opts div{border-right:0;border-bottom:2px solid var(--paper)}
+ .inc{grid-template-columns:1fr}.inc>div:first-child{border-right:0;border-bottom:var(--b)}
+ .btns .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Melda, zum Anfang"><i aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 8V6m2.6 4V4M7 9V5m2.4 3V6M12 7.5v-1" stroke="#1e1e1b" stroke-width="1.8" stroke-linecap="round"/></svg></i>Melda</a>
+  <span class="sp"></span>
+  <a class="opt" href="#vergleich">Vorher, nachher</a>
+  <a class="opt" href="#funktionen">Funktionen</a>
+  <a class="opt" href="#preis">Preis</a>
+  <a class="go" href="#kontakt">Termin vereinbaren&nbsp;<span aria-hidden="true">→</span></a>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="h1"><div class="wrap">
+  <div class="hero__l">
+    <p class="cap">Telefon-KI für Mittelstand und Onlinehandel · EuraTel, Leipzig</p>
+    <h1 id="h1">Rufen Sie an. <mark>Melda</mark> hebt ab.</h1>
+    <p>Melda erledigt die Routine am Telefon aus Ihrem Wissen. Ihr Team oder das EuraTel Service Center kommt nur dazu, wenn Sie das so festlegen.</p>
+    <div class="btns"><a class="btn" href="#kontakt">Termin vereinbaren <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a><a class="btn btn--l" href="tel:+4934100000000">0341 000 000 00</a></div>
+  </div>
+  <div class="demo" aria-labelledby="demo-h">
+    <div class="demo__h"><b id="demo-h"><span class="live" aria-hidden="true"></span>Probeanruf, Shop-Hotline</b><span class="cap">Beispiel</span></div>
+    <div class="chips" role="group" aria-label="Frage für den Probeanruf wählen"><p>Wählen Sie, was der Anrufer fragt:</p>
+      <button class="chip" type="button" data-q="0" aria-pressed="true">Wo ist mein Paket?</button>
+      <button class="chip" type="button" data-q="1" aria-pressed="false">Termin verschieben</button>
+      <button class="chip" type="button" data-q="2" aria-pressed="false">Reklamation</button>
+    </div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="out"><span class="cap">Ergebnis</span><b id="outc">Erledigt von Melda</b></div>
+  </div>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div class="mq__t" id="mq"><span>Lieferstatus ✦ Öffnungszeiten ✦ Termine verschieben ✦ Rückrufbitten ✦ Störungsmeldungen ✦ Reklamationen an Menschen, wenn Sie es wünschen ✦ </span><span>Lieferstatus ✦ Öffnungszeiten ✦ Termine verschieben ✦ Rückrufbitten ✦ Störungsmeldungen ✦ Reklamationen an Menschen, wenn Sie es wünschen ✦ </span></div></div>
+
+<section class="s" id="vergleich" aria-labelledby="vg-h"><div class="wrap">
+  <div class="sh"><h2 id="vg-h">Ihr Telefon vorher und nachher</h2><p><span class="cap">Umschalten</span>Derselbe Tag am Telefon, einmal ohne und einmal mit Melda.</p></div>
+  <div class="cmp" id="cmp" data-on="false">
+    <div class="sw" role="group" aria-label="Vergleich umschalten"><button type="button" id="sw0" aria-pressed="true">Ohne Melda</button><button type="button" id="sw1" aria-pressed="false">Mit Melda</button></div>
+    <ul aria-live="polite"><li><span class="k">Mittags</span><span class="v off">Anrufer hängen in der Warteschleife.</span><span class="v on">Melda hebt ab und beantwortet die Routinefrage.</span></li><li><span class="k">Nach Feierabend</span><span class="v off">Es läuft nur die Mailbox.</span><span class="v on">Melda nimmt Anliegen auf, wenn Sie es wünschen.</span></li><li><span class="k">Rückrufe</span><span class="v off">Zettel mit halben Nummern stapeln sich.</span><span class="v on">Rückrufbitten kommen vollständig per E-Mail.</span></li><li><span class="k">Ihr Team</span><span class="v off">Beantwortet dieselbe Frage zum zehnten Mal.</span><span class="v on">Hat Zeit für die Gespräche, die zählen.</span></li></ul>
+  </div>
+</div></section>
+
+<section class="s" id="funktionen" aria-labelledby="fu-h"><div class="wrap">
+  <div class="sh"><h2 id="fu-h">Alles, was Melda am Telefon kann</h2><p>Vor dem Gespräch, währenddessen und danach. Eingerichtet und betrieben von EuraTel.</p></div>
+  <div class="bento">
+    <article class="t big"><span class="cap">Weiterleitung</span><h3>Verbindet wie eine Telefonanlage</h3><p>Gruppen mit fünf Strategien, mehreren Runden und Wartemusik. Neu: Melda kündigt den Anrufer vorher an.</p>
+      <div class="grp" id="grp" aria-hidden="true"><div>Gruppe Reklamation<em>Runde 1</em></div><div>Julia, Service<em>angekündigt</em></div><div>Gruppe Vertrieb<em>Runde 2</em></div><div>Wartemusik<em>bereit</em></div></div></article>
+    <article class="t"><span class="cap">Danach</span><h3>Ergebnis an Sie</h3><p>Zusammenfassung mit Ihren Feldern nach jedem Anruf.</p><div class="tags"><span>E-Mail</span><span>Zulip</span><span>Schnittstelle</span></div></article>
+    <article class="t dark"><span class="cap">Sprach-KI</span><h3>Wählbar je Assistent</h3><p>Gemini Live ist voreingestellt.</p><div class="tags"><span>Gemini Live</span><span>OpenAI Realtime</span><span>Mistral</span></div></article>
+    <article class="t"><span class="cap">Davor</span><h3>Regeln vor dem ersten Wort</h3><p>Geschäftszeiten, Ansagen, Tasteneingabe und Kontingente.</p></article>
+    <article class="t"><span class="cap">Protokoll</span><h3>Jeder Anruf festgehalten</h3><p>Aufnahme in Stereo mit Einwilligung, Transkript, Status. Nachweis als CSV und PDF.</p></article>
+    <article class="t wide dark"><span class="cap">Ausgehend</span><h3>Ruft auch selbst an</h3><p>In Kampagnen, etwa für Terminerinnerungen und Rückfragen im Service.</p></article>
+    <article class="t"><span class="cap">Daten</span><h3>EU-Verarbeitung möglich</h3><p>Über Google Vertex AI EU oder die EU-Datenresidenz von OpenAI.</p></article>
+    <article class="t"><span class="cap">Betrieb</span><h3>Besetzt statt schlechter Qualität</h3><p>Bei Überlast hört der Anrufer das Besetztzeichen. Updates laufen ohne Abbruch.</p></article>
+  </div>
+</div></section>
+
+<section class="s" id="branchen" aria-labelledby="br-h"><div class="wrap">
+  <div class="sh"><h2 id="br-h">Für wen Melda gemacht ist</h2><p>Drei typische Telefone. Wählen Sie Ihres.</p></div>
+  <div class="tabs">
+    <div class="tl" role="tablist" aria-label="Branchen">
+      <button role="tab" id="tb0" aria-controls="tp0" aria-selected="true">Onlinehandel</button>
+      <button role="tab" id="tb1" aria-controls="tp1" aria-selected="false" tabindex="-1">Mittelstand</button>
+      <button role="tab" id="tb2" aria-controls="tp2" aria-selected="false" tabindex="-1">Service und Störungen</button>
+    </div>
+    <div class="tp" role="tabpanel" id="tp0" aria-labelledby="tb0"><blockquote>„Wo ist meine Bestellung?“</blockquote><ul><li><b>Lieferstatus</b>Melda sieht nach und nennt den Stand.</li><li><b>Rücksendung</b>Melda erklärt den Ablauf aus Ihrem Wissen.</li><li><b>Reklamation</b>Auf Wunsch an Ihr Serviceteam.</li></ul><p class="res">Nach einer Aktion klingelt es ständig. Melda nimmt die Fragen zu Bestellung und Versand ab, Ihr Team kümmert sich um die Fälle, die Kulanz brauchen.</p></div>
+    <div class="tp" role="tabpanel" id="tp1" aria-labelledby="tb1" hidden><blockquote>„Ich muss meinen Termin verschieben.“</blockquote><ul><li><b>Termine</b>Melda verschiebt und bestätigt.</li><li><b>Zuständigkeit</b>Melda verbindet auf Wunsch an die richtige Abteilung.</li><li><b>Öffnungszeiten</b>Melda nennt Zeiten und Abläufe.</li></ul><p class="res">Die Zentrale ist entlastet, und niemand muss mehr zehnmal am Tag die Öffnungszeiten ansagen.</p></div>
+    <div class="tp" role="tabpanel" id="tp2" aria-labelledby="tb2" hidden><blockquote>„Bei uns geht seit einer Stunde nichts mehr.“</blockquote><ul><li><b>Störung</b>Melda nimmt die Meldung vollständig auf.</li><li><b>Weitergabe</b>Per E-Mail an Ihren Bereitschaftsdienst.</li><li><b>Übergabe</b>Auf Wunsch an das EuraTel Service Center.</li></ul><p class="res">Auch nach Feierabend geht keine Meldung verloren, wenn Sie Melda dafür einschalten.</p></div>
+  </div>
+</div></section>
+
+<section class="human" id="mensch" aria-labelledby="mh-h"><div class="wrap">
+  <h2 id="mh-h">Menschen übernehmen nur, <em>wenn Sie es wünschen.</em></h2>
+  <div class="opts">
+    <div><b>Ihr eigenes Team</b><p>Melda kündigt den Anrufer an und verbindet an die Gruppe, die Sie festlegen.</p></div>
+    <div><b>EuraTel Service Center</b><p>Unser Team in Leipzig übernimmt, wenn Ihres nicht verfügbar ist.</p></div>
+    <div><b>Keine Übergabe</b><p>Melda nimmt eine Rückrufbitte auf und schickt sie Ihnen.</p></div>
+  </div>
+  <div class="logos" aria-labelledby="lg-h"><p class="cap" id="lg-h">Für diese Unternehmen hat das EuraTel Service Center telefoniert</p><ul><li><img src="logos/l01.png" width="66" height="33" alt="Porsche" loading="lazy"></li><li><img src="logos/l16.png" width="103" height="21" alt="Müller" loading="lazy"></li><li><img src="logos/l20.png" width="61" height="36" alt="Hyundai" loading="lazy"></li><li><img src="logos/l04.png" width="59" height="37" alt="Korian" loading="lazy"></li><li><img src="logos/l18.png" width="54" height="38" alt="OBI" loading="lazy"></li><li><img src="logos/l03.png" width="71" height="30" alt="Hanwha Q CELLS" loading="lazy"></li><li><img src="logos/l24.png" width="94" height="23" alt="SevenOne Media" loading="lazy"></li><li><img src="logos/l06.png" width="38" height="38" alt="LWB" loading="lazy"></li><li><img src="logos/l22.png" width="106" height="19" alt="RTL" loading="lazy"></li><li><img src="logos/l07.png" width="38" height="38" alt="nextbike" loading="lazy"></li><li><img src="logos/l08.png" width="65" height="34" alt="Trolli" loading="lazy"></li><li><img src="logos/l12.png" width="41" height="38" alt="MDR Info" loading="lazy"></li><li><img src="logos/l02.png" width="76" height="29" alt="DIRS21" loading="lazy"></li><li><img src="logos/l15.png" width="70" height="31" alt="Home Shopping Europe" loading="lazy"></li><li><img src="logos/l21.png" width="78" height="28" alt="ARD Text" loading="lazy"></li><li><img src="logos/l17.png" width="92" height="23" alt="Sony BMG" loading="lazy"></li><li><img src="logos/l26.png" width="84" height="26" alt="Tenios" loading="lazy"></li><li><img src="logos/l05.png" width="69" height="31" alt="luca" loading="lazy"></li><li><img src="logos/l14.png" width="38" height="38" alt="Tele 5" loading="lazy"></li><li><img src="logos/l09.png" width="98" height="22" alt="Amamedis" loading="lazy"></li><li><img src="logos/l19.png" width="29" height="38" alt="SNT" loading="lazy"></li><li><img src="logos/l23.png" width="75" height="29" alt="xmedia systems" loading="lazy"></li><li><img src="logos/l10.png" width="87" height="25" alt="AKB Bank" loading="lazy"></li><li><img src="logos/l11.png" width="85" height="26" alt="manCityNet" loading="lazy"></li><li><img src="logos/l13.png" width="106" height="20" alt="Leipziger Rundschau" loading="lazy"></li><li><img src="logos/l25.png" width="105" height="21" alt="Such & Find" loading="lazy"></li></ul></div>
+</div></section>
+
+<section class="s" id="preis" aria-labelledby="pr-h"><div class="wrap">
+  <div class="price">
+    <div class="price__a"><h2 id="pr-h" class="cap">Preis</h2><p class="amt">ab 690 €</p><p>im Monat, nach Ihrem Anrufaufkommen</p><span class="ph">Platzhalterpreis</span><a class="btn btn--l" href="#kontakt">Angebot besprechen <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
+    <div class="inc">
+      <div><h3 class="cap">Immer dabei</h3><ul><li>Einrichtung und Betrieb durch EuraTel</li><li>Eigene Testnummer vor dem Start</li><li>Wissensbasis aus Ihren Unterlagen</li><li>Anrufprotokoll mit Transkript</li></ul></div>
+      <div><h3 class="cap">Auf Wunsch</h3><ul><li>Übergabe an Ihr Team</li><li>Übergabe an das EuraTel Service Center</li><li>Ausgehende Kampagnen</li><li>Schnittstelle in Ihr System</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="fragen" aria-labelledby="fq-h"><div class="wrap">
+  <div class="sh"><h2 id="fq-h">Fragen Sie Melda</h2><p>Tippen Sie eine Frage an. Melda antwortet im Chat.</p></div>
+  <div class="fq">
+    <div class="fq__q" role="group" aria-label="Fragen">
+      <button type="button" data-f="0" aria-pressed="false">Welche Sprachen sprichst du?</button>
+      <button type="button" data-f="1" aria-pressed="false">Brauche ich ein eigenes Serviceteam?</button>
+      <button type="button" data-f="2" aria-pressed="false">Muss ich selbst etwas einrichten?</button>
+      <button type="button" data-f="3" aria-pressed="false">Wo werden die Daten verarbeitet?</button>
+      <button type="button" data-f="4" aria-pressed="false">Was passiert bei sehr vielen Anrufen?</button>
+    </div>
+    <div class="fq__c" id="fq" aria-live="polite"><div class="b a"><small>Melda</small>Hallo, ich bin Melda. Was möchten Sie wissen?</div></div>
+  </div>
+</div></section>
+
+<section class="s" id="kontakt" aria-labelledby="ct-h"><div class="wrap">
+  <div class="ct">
+    <div class="ct__l"><h2 id="ct-h">Hören Sie Melda selbst.</h2><p>Rufen Sie die Testnummer an oder vereinbaren Sie einen Termin.</p><a class="num" href="tel:+4934100000000">0341 000 000 00</a><span class="ph">Platzhalter: die echte Testnummer folgt</span></div>
+    <form id="form" novalidate>
+      <fieldset><legend>Ich möchte</legend><div class="seg"><label><input type="radio" name="art" value="termin" checked><span>einen Termin</span></label><label><input type="radio" name="art" value="rueckruf"><span>einen Rückruf</span></label></div></fieldset>
+      <div class="f"><label for="f-name">Name</label><input id="f-name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name" hidden>Bitte Ihren Namen eintragen.</p></div>
+      <div class="f"><label for="f-firma">Firma</label><input id="f-firma" autocomplete="organization" required aria-describedby="e-firma"><p class="err" id="e-firma" hidden>Bitte den Namen Ihrer Firma eintragen.</p></div>
+      <div class="f"><label for="f-tel">Rufnummer</label><input id="f-tel" type="tel" autocomplete="tel" required aria-describedby="e-tel"><p class="err" id="e-tel" hidden>Bitte eine Rufnummer mit Vorwahl eintragen.</p></div>
+      <button class="btn btn--m" type="submit" id="fsub">Termin anfragen <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+      <p id="fstatus" role="status"></p>
+      <p class="note">Platzhalter: Terminbuchung und Formular werden später angebunden.</p>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<footer>
+  <div class="fmq"><div class="fmq__t" id="fmq"><a href="tel:+4934100000000">0341 000 000 00</a><span aria-hidden="true" style="padding-right:.4em">0341 000 000 00</span><span aria-hidden="true" style="padding-right:.4em">0341 000 000 00</span></div></div>
+  <div class="legal"><span>© 2026 Melda, ein Angebot der EuraTel GmbH, Leipzig</span><nav aria-label="Fußzeile"><a href="#vergleich">Vorher, nachher</a><a href="#funktionen">Funktionen</a><a href="#preis">Preis</a><a href="#kontakt">Termin</a></nav></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, hasG = typeof gsap !== 'undefined', root = document.documentElement;
+const esc = s => s;
+/* probe call */
+const S = [
+ {q: 'Wo ist meine Bestellung 50817?', a: 'Sie liegt seit heute Morgen im Paketshop am Markt. Sie können sie bis Samstag abholen.', o: 'Erledigt von Melda'},
+ {q: 'Ich kann am Donnerstag nicht. Geht auch Freitag?', a: 'Ja. Ich trage Sie für Freitag um 10 Uhr ein und schicke Ihnen eine Bestätigung.', o: 'Termin verschoben'},
+ {q: 'Die Kaffeemaschine ist schon wieder kaputt.', a: 'Das gebe ich an eine Kollegin. Ich verbinde Sie und sage ihr Bescheid.', h: 'Julia übernimmt, mit Bestellnummer und Anliegen. Diese Übergabe ist eingeschaltet, weil der Shop es so wünscht.', o: 'An Menschen, auf Wunsch'}
+];
+const chat = document.getElementById('chat'), outc = document.getElementById('outc');
+let run = 0, timers = [];
+const later = (fn, ms) => { if (reduce) return fn(); if (hasG) timers.push(gsap.delayedCall(ms / 1000, fn)); else setTimeout(fn, ms); };
+function bubble(cls, who, text, type) {
+  const d = document.createElement('div'); d.className = 'b ' + cls; d.innerHTML = '<small>' + who + '</small><span></span>';
+  chat.appendChild(d); const sp = d.lastChild;
+  if (!type || reduce || !hasG) { sp.textContent = text; return; }
+  const o = {n: 0}; sp.innerHTML = '<i class="cur"></i>';
+  gsap.to(o, {n: text.length, duration: text.length * .022, ease: 'none', onUpdate: () => { sp.innerHTML = text.slice(0, Math.round(o.n)) + '<i class="cur" aria-hidden="true"></i>'; }, onComplete: () => { sp.textContent = text; }});
+}
+function play(i) {
+  timers.forEach(t => t.kill()); timers = []; chat.innerHTML = ''; run = i;
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.q === i)));
+  const s = S[i]; outc.textContent = '…';
+  bubble('u', 'Anrufer', s.q);
+  later(() => bubble('a', 'Melda', s.a, true), 700);
+  if (s.h) later(() => bubble('h', 'Übergabe', s.h), 2900);
+  later(() => { outc.textContent = s.o; }, s.h ? 3300 : 2600);
+}
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { auto = false; play(+c.dataset.q); }));
+let auto = !reduce;
+play(0);
+
+/* compare switch */
+const cmp = document.getElementById('cmp'), sw = [document.getElementById('sw0'), document.getElementById('sw1')];
+const setOn = on => { cmp.dataset.on = on; sw[0].setAttribute('aria-pressed', String(!on)); sw[1].setAttribute('aria-pressed', String(on)); };
+sw[0].addEventListener('click', () => setOn(false)); sw[1].addEventListener('click', () => setOn(true));
+
+/* tabs */
+const tabs = [...document.querySelectorAll('[role=tab]')];
+function sel(i, focus) { tabs.forEach((t, j) => { const on = i === j; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; }); if (focus) tabs[i].focus();
+  if (hasG && !reduce) gsap.from('#tp' + i + ' > *', {y: 16, opacity: 0, duration: .5, stagger: .06, ease: 'expo.out'}); }
+tabs.forEach((t, i) => { t.addEventListener('click', () => sel(i)); t.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); sel((i + 1) % 3, true); } if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); sel((i + 2) % 3, true); } }); });
+
+/* faq chat */
+const F = ['Deutsch. Meine Spracherkennung ist fest auf Deutsch eingestellt.',
+ 'Nein. Ich laufe auch ganz ohne Übergabe und nehme dann Rückrufbitten auf. Wenn Sie möchten, übernimmt Ihr Team oder das EuraTel Service Center.',
+ 'Nein. EuraTel richtet mich ein und betreibt mich. Sie prüfen jeden Entwurf über die Testnummer.',
+ 'Eine Verarbeitung in der EU ist möglich, über Google Vertex AI EU oder die EU-Datenresidenz von OpenAI. Das wird je Assistent festgelegt.',
+ 'Bei Überlast hört der Anrufer das Besetztzeichen. Jeder angenommene Anruf wird sauber abgeschlossen.'];
+const fq = document.getElementById('fq');
+document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => {
+  b.setAttribute('aria-pressed', 'true');
+  const u = document.createElement('div'); u.className = 'b u'; u.innerHTML = '<small>Sie</small>'; u.append(b.textContent); fq.appendChild(u);
+  const a = document.createElement('div'); a.className = 'b a'; a.innerHTML = '<small>Melda</small>'; a.append(F[+b.dataset.f]); fq.appendChild(a);
+  if (hasG && !reduce) gsap.from([u, a], {y: 14, opacity: 0, duration: .45, stagger: .35, ease: 'expo.out'});
+  fq.scrollTop = fq.scrollHeight;
+}));
+
+/* form */
+const form = document.getElementById('form'), fsub = document.getElementById('fsub');
+form.addEventListener('change', e => { if (e.target.name === 'art') fsub.firstChild.textContent = e.target.value === 'rueckruf' ? 'Rückruf anfordern ' : 'Termin anfragen '; });
+form.addEventListener('submit', e => { e.preventDefault(); let first = null, n = 0;
+  for (const [id, eid, ok] of [['f-name','e-name',v=>v.trim().length>1],['f-firma','e-firma',v=>v.trim().length>1],['f-tel','e-tel',v=>v.replace(/\D/g,'').length>=6]]) {
+    const el = document.getElementById(id), er = document.getElementById(eid), good = ok(el.value); er.hidden = good; el.setAttribute('aria-invalid', String(!good)); if (!good) { n++; first = first || el; } }
+  document.getElementById('fstatus').textContent = first ? (n === 1 ? 'Ein Feld braucht noch eine Angabe.' : n + ' Felder brauchen noch eine Angabe.') : 'Alles ausgefüllt. Im Entwurf wird die Anfrage noch nicht gesendet.'; if (first) first.focus(); });
+
+if (!hasG) root.classList.remove('fw');
+if (hasG && !reduce) {
+  gsap.registerPlugin(ScrollTrigger);
+  const intro = () => { if (intro.d) return; intro.d = true; root.classList.remove('fw');
+    gsap.from('.hero h1', {y: 40, opacity: 0, duration: 1, ease: 'expo.out'}); gsap.from('.hero h1 mark', {backgroundSize: '0% 100%', duration: 1, delay: .4}); gsap.from('.demo', {x: 30, opacity: 0, duration: 1, ease: 'expo.out', delay: .15}); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(intro); setTimeout(intro, 1500);
+  /* auto demo cycles until someone clicks */
+  const cyc = gsap.delayedCall(7, function next() { if (auto) { play((run + 1) % 3); cyc.restart(true); } });
+  /* marquees on the one clock */
+  const mqs = [[document.getElementById('mq'), .045], [document.getElementById('fmq'), .06]];
+  const st = mqs.map(() => ({x: 0, on: true}));
+  mqs.forEach(([el], i) => ScrollTrigger.create({trigger: el, start: 'top bottom', end: 'bottom top', onToggle: s => st[i].on = s.isActive}));
+  const grp = [...document.querySelectorAll('#grp div')]; let gi = 0, gt = 0;
+  gsap.ticker.add((t, dt) => {
+    mqs.forEach(([el, sp], i) => { if (!st[i].on) return; const w = el.scrollWidth / (i ? 3 : 2); st[i].x = (st[i].x - dt * sp) % w; el.style.transform = 'translateX(' + st[i].x + 'px)'; });
+    if (t - gt > 1.4) { gt = t; grp.forEach((g, j) => g.classList.toggle('on', j === gi)); gi = (gi + 1) % grp.length; }
+  });
+  /* compare: flips to Melda once, so people see what changes */
+  ScrollTrigger.create({trigger: '#cmp', start: 'top 55%', once: true, onEnter: () => gsap.delayedCall(1.2, () => setOn(true))});
+  gsap.utils.toArray('.t').forEach((el, i) => gsap.from(el, {opacity: 0, y: 24, duration: .7, ease: 'expo.out', delay: (i % 4) * .06, scrollTrigger: {trigger: el, start: 'top 90%', once: true}}));
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="de" data-type="software" data-radius="soft" data-ground="sand" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Melda: Telefon-KI für den Mittelstand, mit Menschen dahinter</title>
+<meta name="description" content="Melda nimmt Anrufe an, beantwortet Fragen aus Ihrem Wissen und verbindet an Menschen, wenn ein Anliegen mehr braucht. Betrieben von EuraTel in Leipzig.">
+<meta name="claude:search" content="Entwurf der Website für Melda, einen KI-Telefonassistenten für Mittelstand und Onlinehandel mit Menschen im Hintergrund. Die Seite zeigt Anrufprotokoll, Übergabe an das Team, Einrichtung in drei Schritten, Funktionen, Betrieb, Gesprächsbeispiele, ein Anfrageformular für die Testnummer und häufige Fragen. Heller Kreidegrund mit Graphit und Senfgelb.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Melda: Telefon-KI mit Menschen dahinter">
+<meta property="og:description" content="KI nimmt Routineanrufe an, Ihr Team übernimmt die wichtigen.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f6f2">
+<!-- <link rel="canonical" href="https://[Melda-Domain, noch offen]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f6f2; --p-surface: #edece6; --p-ink: #1e1e1b; --p-muted: #686764;
+  --p-accent: #e6b325; --p-accent-ink: #111111; --p-action: #1e1e1b; --p-action-ink: #f7f6f2;
+  --p-inv-bg: #1e1e1b; --p-inv-surface: #2a2a27; --p-inv-ink: #f7f6f2; --p-inv-muted: #9d9c98;
+  --p-inv-accent: #e6b325; --p-inv-accent-ink: #111111; --p-inv-action: #e6b325; --p-inv-action-ink: #111111;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/integrations/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<style>
+/* hero collage: pieces in % of the collage, text in container units */
+.ly-collage { container-type: inline-size; }
+.ly-collage .ly-piece { box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 22px 48px -22px rgb(0 0 0 / .35); background: #fff; color: var(--p-ink); border-radius: 2cqw; overflow: hidden; }
+.pc { padding: 3.4cqw; display: grid; gap: 1.8cqw; align-content: start; font: 400 max(13px, 2.1cqw)/1.35 var(--font-text); }
+.pc .lbl { color: var(--p-muted); font-size: max(13px, 1.8cqw); display: flex; justify-content: space-between; gap: 2cqw; }
+.pc .lbl b { color: var(--p-ink); font-weight: 500; }
+.pc .dot { display: inline-block; width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: var(--p-accent); margin-right: 1cqw; vertical-align: middle; }
+.pc .bub { padding: 1.6cqw 2.2cqw; border-radius: 1.6cqw; max-width: 92%; }
+.pc .bub.in { background: var(--p-surface); justify-self: start; }
+.pc .bub.ai { background: var(--p-ink); color: var(--p-bg); justify-self: end; }
+.pc .who { font-size: max(13px, 1.6cqw); opacity: .7; display: block; margin-bottom: .4cqw; }
+.pc .wave { display: flex; gap: .7cqw; align-items: center; height: 7cqw; }
+.pc .wave i { width: .9cqw; border-radius: 1cqw; background: var(--p-ink); height: calc(var(--h) * .32cqw); }
+.pc .big { font: 500 5.4cqw/1.05 var(--font-display); letter-spacing: -0.03em; }
+.pc .row { display: flex; justify-content: space-between; gap: 2cqw; padding-top: 1.4cqw; border-top: 1px solid #e7e5de; }
+.pc .row em { font-style: normal; font-weight: 500; }
+.pc .chip { display: inline-block; padding: .5cqw 1.6cqw; border-radius: 9cqw; background: #faedc2; color: #4a3700; font-weight: 500; font-size: max(13px, 1.7cqw); }
+.pc .chip.dark { background: var(--p-ink); color: var(--p-bg); }
+.pc.hand { background: #faedc2; }
+.pc .av { width: 7cqw; height: 7cqw; border-radius: 50%; background: var(--p-accent); display: grid; place-items: center; font-weight: 600; font-size: max(13px, 2.2cqw); flex: none; }
+.pc .pp { display: flex; gap: 2cqw; align-items: center; }
+.pc .file { display: flex; gap: 1.6cqw; align-items: center; padding-top: 1.4cqw; border-top: 1px solid #e7e5de; }
+.pc .file img { width: 4cqw; height: 4cqw; }
+@media (max-width: 639px) { .pc .hide-sm { display: none; } }
+
+/* app frame (sections-library app-frame) */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app .ui-win__side { display: none; }
+  .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+
+/* pinned chapters: the drawn screens of each step */
+.scr { width: 100%; height: 100%; background: #fff; border: 1px solid #e2e0d8; border-radius: 16px; padding: 28px; display: grid; gap: 14px; align-content: start; font: 400 16px/1.4 var(--font-text); color: var(--p-ink); }
+.scr .t { font-weight: 500; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
+.scr .r { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid #ecebe5; }
+.scr .r img { width: 24px; height: 24px; }
+.scr .r span:last-child { margin-left: auto; color: var(--p-muted); font-size: 14px; }
+.scr .pill { font-size: 13px; font-weight: 500; padding: 3px 10px; border-radius: 99px; background: #faedc2; color: #4a3700; }
+.scr .pill.ok { background: var(--p-ink); color: var(--p-bg); }
+.scr .q { background: var(--p-surface); padding: 10px 14px; border-radius: 12px; justify-self: start; }
+.scr .a { background: var(--p-ink); color: var(--p-bg); padding: 10px 14px; border-radius: 12px; justify-self: end; max-width: 85%; }
+
+/* card panels */
+#funktionen .panel { --p-h: 300px; }
+@media (max-width: 639px) { #funktionen .panel { --p-h: 168px; } #funktionen .card p { display: none; } }
+#betrieb .panel { --p-h: 460px; }
+@media (max-width: 639px) { #betrieb .panel { --p-h: 300px; } }
+#uebergabe .panel { --p-h: 520px; }
+@media (max-width: 639px) { #uebergabe .panel { --p-h: 260px; } }
+
+/* call samples (audio slots) */
+.talk { display: grid; gap: 10px; }
+.talk p { margin: 0; padding: 10px 14px; border-radius: 12px; max-width: 92%; font-size: 16px; line-height: 1.45; }
+.talk .in { background: var(--p-surface); justify-self: start; }
+.talk .ai { background: var(--p-ink); color: var(--p-bg); justify-self: end; }
+.talk .hand { background: #faedc2; color: #3b2d00; justify-self: stretch; max-width: none; }
+.talkp { --p-h: 300px; padding: 24px; }
+.mailp { --p-h: 236px; padding: 24px; }
+.mailp .scr { height: auto; }
+@media (max-width: 639px) { .talkp { --p-h: auto; padding: 16px; } .talk { gap: 6px; } .talk p { padding: 8px 12px; } #anhoeren .grid > p { display: none; } }
+.close__word { line-height: 1.15; }
+.talk small { display: block; font-size: 13px; opacity: .75; }
+</style>
+</head>
+<body>
+<!-- type: software (KI-Telefonassistent; site-kind software)
+     deal: hero triptych, nav nav-centre (nav-cards gedealt, ohne Fotos neu gezogen), close close-word, footer footer-dark,
+     rhythm space, buttons arrow, mark wordmark, palette: Kundenfarben Kreide & Senf (start.mjs brand), type geist, grounds none, effect none
+     moments: pinned-chapters in #einrichtung -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Zum Inhalt</a>
+    <a class="nav__logo" href="#top">Melda</a>
+    <nav class="nav__links" aria-label="Hauptmenü">
+      <div class="nav__item"><a class="nav__link" href="#anrufe">Anrufe</a></div>
+      <div class="nav__item"><a class="nav__link" href="#uebergabe">Übergabe</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#funktionen">Funktionen <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Im Gespräch</p>
+              <a href="#funktionen">Weiterleitung<span>Gruppen, Runden, Wartemusik</span></a>
+              <a href="#funktionen">Sprach-KI<span>Gemini, OpenAI oder Mistral</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Davor und danach</p>
+              <a href="#funktionen">Vor dem Gespräch<span>Geschäftszeiten, Ansagen, Tasten</span></a>
+              <a href="#funktionen">Nach dem Gespräch<span>Zusammenfassung an Ihr System</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Betrieb</p>
+              <a href="#einrichtung">Einrichtung<span>Wissen, Testnummer, Version</span></a>
+              <a href="#betrieb">Datenschutz<span>EU-Verarbeitung, Einwilligung</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#betrieb">Betrieb</a></div>
+      <div class="nav__item"><a class="nav__link" href="#fragen">Fragen</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#anfrage">Testnummer anfordern<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menü">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">Telefon-KI für den Mittelstand</h1>
+        <p class="hero__lead">Melda nimmt Anrufe an, antwortet aus Ihrem Wissen und verbindet an Menschen, wenn ein Anliegen mehr braucht. Dahinter steht das EuraTel Service Center in Leipzig, seit 2005.</p>
+      </div>
+      <div class="ly-collage span-6 start-4" role="img" aria-label="Ein Anruf, den Melda selbst beantwortet, eine Übergabe an eine Kollegin aus dem Service und die Unterlagen, aus denen Melda antwortet">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece pc" style="left: 4%; top: 5%; width: 52%">
+            <span class="lbl"><span><span class="dot"></span><b>Anruf läuft</b></span><span>01:12</span></span>
+            <span class="wave" aria-hidden="true"><i style="--h:4"></i><i style="--h:9"></i><i style="--h:14"></i><i style="--h:8"></i><i style="--h:18"></i><i style="--h:11"></i><i style="--h:20"></i><i style="--h:13"></i><i style="--h:7"></i><i style="--h:16"></i><i style="--h:10"></i><i style="--h:5"></i><i style="--h:12"></i><i style="--h:17"></i><i style="--h:8"></i><i style="--h:4"></i></span>
+            <span class="big">Shop-Hotline</span>
+          </div>
+          <div class="ly-piece pc" style="left: 40%; top: 36%; width: 56%">
+            <span class="bub in"><span class="who">Anruferin</span>Ist meine Bestellung schon unterwegs?</span>
+            <span class="bub ai"><span class="who">Melda</span>Ja, sie liegt seit heute Morgen im Paketshop am Markt.</span>
+            <span class="bub in hide-sm"><span class="who">Anruferin</span>Gut, dann hole ich sie morgen.</span>
+          </div>
+          <div class="ly-piece pc" style="left: 4%; top: 72%; width: 32%">
+            <span class="lbl">Status</span>
+            <span class="chip dark">Von Melda erledigt</span>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc" style="left: 4%; top: 6%; width: 56%">
+            <span class="bub in"><span class="who">Anrufer</span>Die Maschine ist schon wieder kaputt. Ich will reklamieren.</span>
+            <span class="bub ai"><span class="who">Melda</span>Das gebe ich direkt an eine Kollegin. Einen Moment bitte.</span>
+          </div>
+          <div class="ly-piece pc hand" style="left: 36%; top: 50%; width: 60%">
+            <span class="pp"><span class="av">JS</span><span><b>Übergabe an Julia, Service</b><br>Gruppe Reklamation, angekündigt</span></span>
+            <span class="row"><span>Bestellung</span><em>50817</em></span>
+            <span class="row hide-sm"><span>Anliegen</span><em>Zweiter Defekt</em></span>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc" style="left: 4%; top: 6%; width: 54%">
+            <span class="lbl"><b>Wissen</b><span>Shop-Hotline</span></span>
+            <span class="file"><img src="assets/icons/pdf.svg" alt="">Versand und Rücksendung</span>
+            <span class="file"><img src="assets/icons/docx.svg" alt="">Öffnungszeiten Filialen</span>
+            <span class="file hide-sm"><img src="assets/icons/pdf.svg" alt="">Garantiebedingungen</span>
+          </div>
+          <div class="ly-piece pc" style="left: 46%; top: 58%; width: 50%">
+            <span class="lbl"><b>Nach dem Anruf</b><span>14:36</span></span>
+            <span class="row"><span>Zusammenfassung</span><em>per E-Mail</em></span>
+            <span class="row"><span>Transkript</span><em>gespeichert</em></span>
+          </div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="#anfrage">Testnummer anfordern<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+    </div></div>
+  </section>
+
+  <section class="section" id="anrufe" aria-labelledby="anrufe-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="anrufe-h" class="span-5">Das Anrufprotokoll</h2>
+        <p class="span-6 start-7">Links die Anrufe des Tages mit Status, rechts das offene Gespräch als Transkript. Zu jedem Anruf gehören Aufnahme, Zusammenfassung und das Ergebnis. <a class="link" href="#funktionen">Zu den Funktionen</a></p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Das Anrufprotokoll von Melda: links eine Liste von Anrufen mit Status, rechts das Transkript eines Anrufs zum Lieferstatus" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Neu" data-work="Läuft" data-done="Erledigt">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Melda <i>/</i> <b>Anrufe heute</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Suchen</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Heute<em>64</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>An Team<em>7</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Rückrufe<em>3</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Erledigt</span>
+                <span class="ui-win__label">Assistenten</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Shop-Hotline</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Kundendienst</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Anrufer</span><span>Anliegen</span><span>Status</span><span>Zeit</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">GW</span><span class="ui-win__who">Gisela Wendt</span><span class="ui-win__sub">Wo ist meine Bestellung?</span><span class="ui-win__st" data-st>Neu</span><span class="ui-win__age">1m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">HB</span><span class="ui-win__who">Holger Brück</span><span class="ui-win__sub">Termin Kundendienst verschieben</span><span class="ui-win__st" data-st>Neu</span><span class="ui-win__age">4m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">SA</span><span class="ui-win__who">Selin Aydın</span><span class="ui-win__sub">Rechnung doppelt erhalten</span><span class="ui-win__st" data-st>Neu</span><span class="ui-win__age">9m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">MK</span><span class="ui-win__who">Marco Kühn</span><span class="ui-win__sub">Reklamation Kaffeemaschine</span><span class="ui-win__st is-you" data-st>An Team</span><span class="ui-win__age">12m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">EL</span><span class="ui-win__who">Elke Lorenz</span><span class="ui-win__sub">Öffnungszeiten am Feiertag</span><span class="ui-win__st is-done" data-st>Erledigt</span><span class="ui-win__age">17m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">TP</span><span class="ui-win__who">Tobias Pohl</span><span class="ui-win__sub">Rückrufbitte Vertrieb</span><span class="ui-win__st is-done" data-st>Erledigt</span><span class="ui-win__age">22m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">RF</span><span class="ui-win__who">Renate Fuchs</span><span class="ui-win__sub">Ersatzteil bestellen</span><span class="ui-win__st is-done" data-st>Erledigt</span><span class="ui-win__age">26m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">DO</span><span class="ui-win__who">Dennis Ott</span><span class="ui-win__sub">Lieferadresse ändern</span><span class="ui-win__st is-you" data-st>An Team</span><span class="ui-win__age">31m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">IV</span><span class="ui-win__who">Ilse Vogt</span><span class="ui-win__sub">Gutschein einlösen</span><span class="ui-win__st is-done" data-st>Erledigt</span><span class="ui-win__age">38m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">UB</span><span class="ui-win__who">Uwe Busch</span><span class="ui-win__sub">Störung melden</span><span class="ui-win__st is-done" data-st>Erledigt</span><span class="ui-win__age">44m</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-chat" data-ui="chat">
+            <div class="ui-head">
+              <span class="ui-agent" aria-hidden="true"></span>
+              <div class="ui-title">Gisela Wendt · Shop-Hotline</div>
+              <span class="ui-chat__online">Anruf</span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-chat__body">
+              <div class="ui-chat__day">Heute, 14:32</div>
+              <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Ich habe letzte Woche bestellt, Nummer 50817. Wo ist das Paket?</span></div>
+              <div class="ui-msg ui-msg--bot" data-chat-a>
+                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                <span class="ui-msg__col">
+                  <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-chat__answer">Es liegt seit heute Morgen im <b>Paketshop am Markt</b>. Sie können es bis Samstag abholen.</span>
+                  <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Bestellstatus 50817</span><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Versand und Rücksendung</span></span>
+                </span>
+              </div>
+              <div class="ui-msg ui-msg--me"><span class="ui-msg__text">Gut, dann hole ich es morgen. Danke.</span></div>
+              <div class="ui-msg ui-msg--bot">
+                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                <span class="ui-msg__col"><span class="ui-chat__answer">Gern. Brauchen Sie sonst noch etwas?</span></span>
+              </div>
+                          </div>
+            <div class="ui-chat__input"><span class="ui-chat__ph">Zusammenfassung an service@ gesendet</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="uebergabe" style="--hm: 2" aria-labelledby="uebergabe-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="uebergabe-h">Routine für die KI. Wichtiges für Menschen.</h2>
+      </div>
+      <div class="grid fill">
+        <div class="span-5 stack-6">
+          <p class="t-lead">Melda erledigt, was sich jeden Tag wiederholt. Braucht ein Anruf Beratung, Kulanz oder Fingerspitzengefühl, verbindet Melda an Ihr Team oder an das EuraTel Service Center.</p>
+          <ul class="rows">
+            <li><span class="rows__name">Melda übernimmt</span><p>Lieferstatus, Öffnungszeiten, Rückrufbitten und Fragen aus Ihren Unterlagen.</p></li>
+            <li><span class="rows__name">Menschen übernehmen</span><p>Reklamationen, Beratung vor dem Kauf und alles, was nicht in Ihrem Wissen steht.</p></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7">
+          <div class="panel"><div class="dg" data-diagram data-dg-still><script type="application/json">{"layout":"lanes","alt":"Ein Anruf geht an Melda. Melda beantwortet die Frage, notiert eine Rückrufbitte oder verbindet an das Team.","ground":"none","input":{"label":"Anruf","icon":"ui:phone","sub":"Shop-Hotline"},"core":{"label":"Melda","icon":"ui:bot"},"lanes":[{"label":"Frage beantwortet","icon":"ui:file-check","done":true,"sub":"aus Ihrem Wissen"},{"label":"Rückruf notiert","icon":"ui:mail-check","done":true,"sub":"per E-Mail an Sie"},{"label":"An Team verbunden","icon":"ui:users","done":true,"sub":"mit Ankündigung"}]}</script></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="einrichtung" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="einrichtung-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="einrichtung-h">In drei Schritten am Telefon</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Wissen hinterlegen</h3>
+            <p>Sie schicken uns PDF, Word-Dateien oder Links zu Ihren Webseiten. Daraus entsteht die Wissensbasis, aus der Melda antwortet.</p>
+            <figure class="mo-pc__visual"><div class="scr" role="img" aria-label="Die Wissensbasis der Shop-Hotline mit drei Unterlagen">
+              <span class="t">Wissensbasis · Shop-Hotline <span class="pill">3 Quellen</span></span>
+              <span class="r"><img src="assets/icons/pdf.svg" alt="">Versand und Rücksendung<span>PDF</span></span>
+              <span class="r"><img src="assets/icons/docx.svg" alt="">Öffnungszeiten Filialen<span>Word</span></span>
+              <span class="r"><img src="assets/icons/pdf.svg" alt="">Garantiebedingungen<span>PDF</span></span>
+            </div></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Mit der Testnummer prüfen</h3>
+            <p>Jeder Entwurf bekommt eine eigene Testnummer. Sie rufen an, stellen die Fragen Ihrer Kunden und sagen uns, was anders klingen soll.</p>
+            <figure class="mo-pc__visual"><div class="scr" role="img" aria-label="Ein Testanruf beim Entwurf der Shop-Hotline">
+              <span class="t">Testanruf · Entwurf 4 <span class="pill">Test</span></span>
+              <span class="q">Kann ich auch in der Filiale zurückgeben?</span>
+              <span class="a">Ja, in jeder Filiale innerhalb von 30 Tagen, mit Kassenbon.</span>
+              <span class="q">Und ohne Bon?</span>
+            </div></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Version freigeben</h3>
+            <p>Erst nach Ihrer Freigabe wird der Entwurf zur Version, die Ihre Kunden hören. Jede frühere Version lässt sich vergleichen und zurückholen.</p>
+            <figure class="mo-pc__visual"><div class="scr" role="img" aria-label="Die Versionen der Shop-Hotline, Version 4 ist freigegeben">
+              <span class="t">Versionen · Shop-Hotline</span>
+              <span class="r">Version 4<span class="pill ok">Live</span></span>
+              <span class="r">Version 3<span>zurückholen</span></span>
+              <span class="r">Version 2<span>zurückholen</span></span>
+            </div></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section g2" id="funktionen" aria-labelledby="funktionen-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="funktionen-h">Funktionen für den Alltag. <span class="muted">Vor, während und nach dem Gespräch.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Verbindet wie eine Telefonanlage</h3>
+            <p>Gruppen mit fünf Strategien, mehreren Runden und Wartemusik. Neu: Melda kündigt den Anrufer vorher an.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)" data-ui-loop>
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Melda verbindet an Reklamation<time>jetzt</time></span><span class="ui-note__body">Marco Kühn, Kaffeemaschine, zweiter Defekt</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Annehmen</span></li>
+                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="5">JS</span><span class="ui-note__text"><span class="ui-note__title">Julia hat übernommen<time>1m</time></span><span class="ui-note__body">Nach der Ankündigung durch Melda</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Runde 2: alle gleichzeitig<time>3m</time></span><span class="ui-note__body">Gruppe Vertrieb, Wartemusik läuft</span></span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Schickt das Ergebnis weiter</h3>
+            <p>Nach jedem Anruf eine Zusammenfassung mit den Feldern, die Sie brauchen: per E-Mail, im Chat oder über eine Schnittstelle.</p>
+            <div class="panel"><div class="dg" data-diagram><script type="application/json">{"layout":"lanes","alt":"Nach dem Anruf geht die Zusammenfassung per E-Mail, in den Zulip-Chat und über eine Schnittstelle in Ihr System.","ground":"none","input":{"label":"Anruf beendet","icon":"ui:phone"},"core":{"label":"Zusammenfassung","icon":"ui:file-text"},"lanes":[{"label":"E-Mail","icon":"ui:mail-check","done":true,"sub":"an service@"},{"label":"Zulip-Chat","icon":"ui:message-square","done":true,"sub":"Kanal Service"},{"label":"Schnittstelle","icon":"ui:webhook","done":true,"sub":"in Ihr System"}]}</script></div></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Wählt die Sprach-KI je Assistent</h3>
+          <p>Gemini Live ist voreingestellt. OpenAI Realtime oder eine Kette mit Mistral lassen sich je Assistent wählen.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:40px;--ay-sm:24px">
+              <div class="ui ui-panel ui-apps" data-ui="integrations">
+                <div class="ui-head"><div class="ui-title">Sprach-KI · Shop-Hotline</div><span class="ui-spacer"></span><div class="ui-meta" data-apps-count>1 aktiv</div></div>
+                <ul class="ui-apps__list">
+                  <li class="ui-app is-on"><span class="ui-logo ui-logo--sm"><img data-icon="gemini" src="assets/icons/gemini.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">Gemini Live</span><span class="ui-app__sub">Voreinstellung, über Vertex AI</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Aktiv</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Wählen</span></button></span></li>
+                  <li class="ui-app" data-apps-target><span class="ui-logo ui-logo--sm"><img data-icon="openai" src="assets/icons/openai.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">OpenAI Realtime</span><span class="ui-app__sub">Mit EU-Datenresidenz</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Aktiv</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Wählen</span></button></span></li>
+                  <li class="ui-app"><span class="ui-logo ui-logo--sm"><img data-icon="mistral" src="assets/icons/mistral.svg" alt=""></span><span class="ui-app__text"><span class="ui-app__name">Kette mit Mistral</span><span class="ui-app__sub">Hören, denken, sprechen</span></span><span class="ui-app__state"><span class="ui-chip ui-app__on">Aktiv</span><button class="ui-btn ui-btn--ghost ui-btn--sm ui-app__connect" type="button" tabindex="-1"><span class="ui-spin ui-app__spin" aria-hidden="true"></span><span>Wählen</span></button></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Prüft vor dem Gespräch die Regeln</h3>
+          <p>Geschäftszeiten, Ansagen, Tasteneingabe und Kontingente laufen, bevor Melda das erste Wort sagt.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:24px">
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head"><div class="ui-title">Vor dem Gespräch</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 von 5</div></div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.6"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Geschäftszeiten: geöffnet</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Ansage abgespielt</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Taste 1: Kundendienst</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Kontingent geprüft</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Kundendaten abgefragt</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="betrieb" style="--hm: 2" aria-labelledby="betrieb-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="betrieb-h">Betrieb und Datenschutz</h2>
+      </div>
+      <div class="grid fill">
+        <div class="span-5 stack-6">
+          <p class="t-lead">Wir richten Melda für Sie ein und betreiben sie. Was mit Ihren Daten passiert, legen Sie je Assistent fest.</p>
+          <ul class="rows">
+            <li><span class="rows__name">EU-Verarbeitung</span><p>Möglich über Google Vertex AI EU oder die EU-Datenresidenz von OpenAI.</p></li>
+            <li><span class="rows__name">Bei Überlast</span><p>Der Anrufer hört Besetzt statt einer schlechten Verbindung.</p></li>
+            <li><span class="rows__name">Updates</span><p>Laufen ohne Gesprächsabbruch, verteilt auf mehrere Server.</p></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7">
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax:32px;--ay:48px">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head">
+                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                  <div class="ui-title">Datenschutz · Shop-Hotline</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-tg-count>3 von 4 an</div>
+                </div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Verarbeitung in der EU</span><span class="ui-tg__sub">Vertex AI EU für Gemini Live</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Verarbeitung in der EU" tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Aufnahme nur mit Einwilligung</span><span class="ui-tg__sub">Melda fragt zu Beginn nach</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Aufnahme nur mit Einwilligung" tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Transkript speichern</span><span class="ui-tg__sub">Für Protokoll und Zusammenfassung</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Transkript speichern" tabindex="-1"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Gedächtnis für Stammanrufer</span><span class="ui-tg__sub">Melda erinnert frühere Anliegen</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Gedächtnis für Stammanrufer" tabindex="-1"><i></i></button></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="anhoeren" style="--hm: 2" aria-labelledby="anhoeren-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="anhoeren-h" class="span-5">Drei Gespräche mit Melda</h2>
+        <p class="span-6 start-7">So klingen typische Anrufe bei einem Onlineshop. Mit der Testnummer stellen Sie Melda die Fragen Ihrer eigenen Kunden.</p>
+      </div>
+      <!-- Hörproben-Slots: Rick liefert die Audiodateien nach. Je Karte kommt dann ein <audio controls src="audio/...mp3"> unter den Text. -->
+      <div class="grid fill" style="margin-top: var(--s-7)">
+        <article class="card card--row card--open span-4">
+          <h3>Fragt nach dem Paket</h3>
+          <div class="panel talkp"><div class="talk">
+            <p class="in"><small>Anruferin</small>Ist meine Bestellung schon unterwegs?</p>
+            <p class="ai"><small>Melda</small>Ja, sie liegt seit heute im Paketshop am Markt.</p>
+            <p class="in"><small>Anruferin</small>Dann hole ich sie morgen.</p>
+          </div></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Verschiebt einen Termin</h3>
+          <div class="panel talkp"><div class="talk">
+            <p class="in"><small>Anrufer</small>Ich kann am Donnerstag nicht.</p>
+            <p class="ai"><small>Melda</small>Ich trage Sie für Freitag um 10 Uhr ein. Passt das?</p>
+            <p class="in"><small>Anrufer</small>Ja, danke.</p>
+          </div></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Übergibt eine Reklamation</h3>
+          <div class="panel talkp"><div class="talk">
+            <p class="in"><small>Anrufer</small>Die Maschine ist wieder kaputt.</p>
+            <p class="ai"><small>Melda</small>Ich verbinde Sie mit dem Service.</p>
+            <p class="hand"><small>Übergabe</small>Julia übernimmt mit Bestellnummer und Anliegen.</p>
+          </div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="anfrage" style="--hm: 2" aria-labelledby="anfrage-h">
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5 stack-6">
+          <h2 id="anfrage-h">Testnummer und Rückruf</h2>
+          <p class="t-lead">Wir schicken Ihnen die Testnummer per E-Mail. Wenn Sie eine Rufnummer angeben, rufen wir zurück und besprechen Ihren Einsatz.</p>
+          <div class="panel mailp"><div class="scr" role="img" aria-label="Eine E-Mail mit der Testnummer für Melda">
+            <span class="t">Ihre Testnummer für Melda <span class="pill">E-Mail</span></span>
+            <span class="r">Assistent<span>Shop-Hotline, Entwurf</span></span>
+            <span class="r">Erreichbar<span>sofort nach Versand</span></span>
+            <span class="r">Rückruf<span>auf Wunsch</span></span>
+          </div></div>
+        </div>
+        <div class="span-6 start-7">
+          <form class="form" action="mailto:hallo@melda.example" method="post" enctype="text/plain" data-endpoint="" data-sent="Ihre Anfrage für die Testnummer ist da. Wir melden uns per E-Mail." novalidate>
+            <div class="field"><label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>Schreiben Sie Ihren Namen.</p></div>
+            <div class="field"><label for="f-firma">Firma</label>
+              <input id="f-firma" name="firma" type="text" autocomplete="organization" required aria-describedby="f-firma-err">
+              <p class="field__error" id="f-firma-err" hidden>Schreiben Sie den Namen Ihrer Firma.</p></div>
+            <div class="field"><label for="f-email">E-Mail</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Schreiben Sie eine E-Mail-Adresse mit @.</p></div>
+            <div class="field"><label for="f-tel">Rufnummer für den Rückruf (freiwillig)</label>
+              <input id="f-tel" name="telefon" type="tel" autocomplete="tel" aria-describedby="f-tel-err">
+              <p class="field__error" id="f-tel-err" hidden>Schreiben Sie eine Rufnummer mit Vorwahl.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Testnummer anfordern</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fragen" style="--hm: 2" aria-labelledby="fragen-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-4">
+          <h2 id="fragen-h">Fragen</h2>
+          <p class="muted">Was Entscheider vor dem ersten Testanruf wissen wollen.</p>
+          <a class="link" href="#anfrage">Zur Anfrage</a>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Welche Sprachen spricht Melda?</h3><p>Deutsch. Die Spracherkennung ist fest auf Deutsch eingestellt.</p></div>
+          <div class="faq__item"><h3>Was passiert, wenn Melda nicht weiterweiß?</h3><p>Melda verbindet an die Gruppe, die Sie festlegen: Ihr Team oder das EuraTel Service Center. Ist niemand frei, nimmt Melda eine Rückrufbitte auf.</p></div>
+          <div class="faq__item"><h3>Muss ich selbst etwas einrichten?</h3><p>Nein. Wir richten Melda ein und betreiben sie. Sie prüfen jeden Entwurf über die Testnummer.</p></div>
+          <div class="faq__item"><h3>Wo landen die Ergebnisse?</h3><p>Als Zusammenfassung per E-Mail, im Zulip-Chat oder über eine Schnittstelle in Ihrem System.</p></div>
+          <div class="faq__item"><h3>Kann Melda auch selbst anrufen?</h3><p>Ja, in Kampagnen: für Terminerinnerungen und Rückfragen im Service.</p></div>
+          <div class="faq__item"><h3>Was kostet Melda?</h3><p>Die Pakete stimmen wir gerade ab. Mit der Testnummer bekommen Sie ein Angebot für Ihr Anrufaufkommen.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Melda am eigenen Telefon hören</h2><p class="t-lead">Die Testnummer kommt per E-Mail.</p></div>
+        <a class="btn btn--primary" href="#anfrage">Testnummer anfordern<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Melda</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <p class="footer__lede">KI-Telefonassistent für Mittelstand und Onlinehandel, betrieben von EuraTel in Leipzig.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Produkt</h3><ul><li><a href="#anrufe">Anrufe</a></li><li><a href="#uebergabe">Übergabe</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Funktionen</h3><ul><li><a href="#funktionen">Übersicht</a></li><li><a href="#einrichtung">Einrichtung</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Betrieb</h3><ul><li><a href="#betrieb">Datenschutz</a></li><li><a href="#anhoeren">Gespräche</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Kontakt</h3><ul><li><a href="#anfrage">Anfrage</a></li><li><a href="#fragen">Fragen</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Melda, ein Angebot der EuraTel GmbH</span>
+        <div class="socials"></div>
+        <span>Produktnamen und Logos sind Marken ihrer Inhaber</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Schnellzugriff">
+  <a class="btn btn--primary" href="#anfrage">Testnummer anfordern</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>
